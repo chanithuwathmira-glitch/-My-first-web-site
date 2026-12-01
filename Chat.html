@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ask Liana — Chanithu Liyanage</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0a09;color:#f2ede4;font:500 15px/1.6 'Archivo',system-ui,sans-serif;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+.top{display:flex;align-items:center;gap:12px;padding:14px 16px;padding-top:calc(14px + env(safe-area-inset-top));background:linear-gradient(135deg,#ffb86c,#f97316,#ea580c);color:#fff;flex:none}
+.top a{color:#fff;text-decoration:none;font-weight:800;font-size:1.1rem;background:rgba(0,0,0,.22);width:36px;height:36px;display:grid;place-items:center;border-radius:50%;flex:none}
+.top .t{flex:1;min-width:0}
+.top .t b{display:block;font-size:1rem;line-height:1.2}
+.top .t span{font-size:.78rem;opacity:.9}
+.top .voice{flex:none;background:rgba(0,0,0,.22);border:0;color:#fff;font:700 .8rem inherit;border-radius:999px;padding:8px 12px;cursor:pointer}
+.msgs{flex:1;overflow-y:auto;padding:16px 12px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:88%;padding:11px 14px;border-radius:18px;font-size:.94rem;line-height:1.6;word-wrap:break-word;overflow-wrap:anywhere;white-space:pre-wrap}
+.m.b{background:#241a12;border:1px solid rgba(255,154,82,.28);align-self:flex-start;border-bottom-left-radius:6px}
+.m.u{background:linear-gradient(135deg,#ffb86c,#ff7a1f,#ea580c);color:#1a0a02;align-self:flex-end;border-bottom-right-radius:6px;font-weight:600}
+.m.n{align-self:center;font-size:.82rem;color:#ffc48a;background:rgba(255,154,82,.12);border-radius:999px;padding:6px 12px}
+.links{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.links a{display:inline-block;padding:7px 12px;border-radius:999px;background:linear-gradient(135deg,#ffb86c,#f97316,#ea580c);color:#fff;font-weight:800;font-size:.82rem;text-decoration:none}
+.typing{display:inline-flex;gap:4px;align-items:center;padding:4px 2px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#ffc48a;display:block;animation:d 1s ease-in-out infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes d{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-5px);opacity:1}}
+.row{display:flex;gap:8px;padding:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom));border-top:1px solid rgba(255,154,82,.18);background:rgba(0,0,0,.25);align-items:center;flex:none}
+.row input{flex:1;min-width:0;background:#0f0a07;border:1px solid rgba(255,154,82,.35);border-radius:999px;color:#fff;font:inherit;font-size:.94rem;padding:12px 16px}
+.row input:focus{outline:0;border-color:#ff9a52;box-shadow:0 0 0 3px rgba(255,154,82,.22)}
+.ic{width:44px;height:44px;flex:none;border-radius:50%;border:0;cursor:pointer;font-size:1.05rem;background:linear-gradient(135deg,#ffb86c,#f97316);color:#1a0a02}
+.ic.on{animation:p 1s infinite;background:#ef4444;color:#fff}
+@keyframes p{50%{opacity:.6}}
+</style>
+</head>
+<body>
+<div class="top">
+  <a href="index.html" aria-label="Back to portfolio">←</a>
+  <div class="t"><b>Ask Liana</b><span>Chanithu's portfolio guide</span></div>
+  <button class="voice" id="voiceBtn">Voice: on</button>
+</div>
+<div class="msgs" id="msgs"></div>
+<div class="row">
+  <button class="ic" id="mic" aria-label="Speak your question">🎤</button>
+  <input id="inp" type="text" placeholder="Ask about education, skills…" autocomplete="off" enterkeyhint="send">
+  <button class="ic" id="send" aria-label="Send">➤</button>
+</div>
+<script>
+const msgs=document.getElementById('msgs'),inp=document.getElementById('inp'),mic=document.getElementById('mic'),sendBtn=document.getElementById('send'),voiceBtn=document.getElementById('voiceBtn');
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let voiceOn=true,voice=null;
+const synth='speechSynthesis' in window?window.speechSynthesis:null;
+const KB=[
+{k:['hello','hi ','hey','who are you','liana'],a:"Hi! I'm Liana, the clock guide of this portfolio. Ask me about Chanithu's education, skills, leadership or contact details."},
+{k:['name','who is','about','summary','tell me'],a:"Chanithu Liyanage (full name Dehiwala Liyanage Don Chanithu Wathmira) is a Management degree candidate selected for the University of Ruhuna, Sri Lanka, focused on business, management, finance and administration."},
+{k:['university','ruhuna','degree','management','campus','study'],a:"Chanithu has been selected for a Management degree at the University of Ruhuna, Sri Lanka, with a focus on Business, Management, Finance and Administration."},
+{k:['advanced','a/l','al ','a level','loyola','commerce stream','2025'],a:"G.C.E. Advanced Level 2025, Commerce stream at Loyola College, Bopitiya: Accounting A, Business Studies A, Economics B."},
+{k:['ordinary','o/l','ol ','o level','nayakakanda','archbishops','2022'],a:"G.C.E. Ordinary Level 2022/2023 at Nayakakanda Archbishops College: 7 A passes (Mathematics, Science, Commerce, Sinhala, History, Health Science, Religion), English B and Art C."},
+{k:['education','result','grade','school','academic'],a:"A/L 2025 (Loyola College, Commerce): Accounting A, Business Studies A, Economics B.\nO/L 2022/2023 (Nayakakanda Archbishops College): 7 A's, English B, Art C."},
+{k:['leader','prefect','debate','scout','cricket','media','activit','club','team'],a:"Leadership: Senior Prefect at Archbishops College (2022–2023), Junior Prefect (2021), Primary Prefect (2015–2016). Also a member of the Debate Team and Media Unit at Loyola College, the Under-19 Cricket Team and the Scout Troop."},
+{k:['skill','strength','good at','language','sinhala','english','communicat','time management'],a:"Strengths: customer service, communication, teamwork, time management and attention to detail. Fluent in Sinhala, with working and improving English. On the tech side: HTML, CSS, JavaScript, UI/UX and Git/GitHub."},
+{k:['project','portfolio','website','work','github'],a:"Projects: the Digital CV website (chanithuwathmira-glitch.github.io), this personal portfolio, and a new build coming soon."},
+{k:['where','location','live','hendala','wattala','sri lanka'],a:"Chanithu is based in Hendala, Wattala, Sri Lanka."},
+{k:['contact','email','phone','whatsapp','number','reach','hire','call'],a:"You can reach Chanithu by email at chanithuwathmira@gmail.com, or connect on LinkedIn and GitHub using the links below."}];
+function localAnswer(q){q=' '+q.toLowerCase()+' ';let best=null,sc=0;for(const e of KB){const s=e.k.filter(w=>q.includes(w)).length;if(s>sc){sc=s;best=e}}return best?best.a:"I only know what's on this portfolio, so I can't answer that one. Try asking about education, skills, leadership, projects or contact details."}
+function pickVoice(){if(!synth)return null;const vs=synth.getVoices();if(!vs.length)return null;return vs.find(v=>v.name==='Google US English')||vs.find(v=>/zira/i.test(v.name))||vs.find(v=>/en-US/i.test(v.lang)&&/female|zira|aria|jenny|samantha|sonia|libby/i.test(v.name))||vs.find(v=>/^en-US/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||vs[0]}
+if(synth){synth.onvoiceschanged=()=>voice=pickVoice();voice=pickVoice()}
+function speak(text){return new Promise(res=>{if(!voiceOn||!synth)return res();try{synth.cancel();let spoken=text.replace(/Chanithu Liyanage/g,'Chanithu liyana-gay').replace(/Liyanage/g,'Liyana-gay');const u=new SpeechSynthesisUtterance(spoken);if(voice){u.voice=voice;u.lang=voice.lang}else u.lang='en-US';u.rate=0.95;u.pitch=1.1;const fin=()=>{clearTimeout(to);res()};const to=setTimeout(fin,spoken.length*130+6000);u.onend=u.onerror=fin;synth.speak(u)}catch(e){res()}})}
+function add(c,t){const d=document.createElement('div');d.className='m '+c;d.textContent=t;if(/linkedin|github/i.test(t)){const l=document.createElement('div');l.className='links';l.innerHTML='<a href="https://www.linkedin.com/in/chanithu-liyanage/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/chanithuwathmira-glitch/" target="_blank" rel="noopener">GitHub ↗</a>';d.appendChild(l);}msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
+async function send(){const q=inp.value.trim();if(!q)return;inp.value='';add('u',q);const w=add('b','');w.innerHTML='<span class="typing"><i></i><i></i><i></i></span>';let a;try{a=localAnswer(q)}catch(e){a="Sorry, I couldn't answer that right now. Please try again."}await sleep(1200);w.textContent=a;if(/linkedin|github/i.test(a)){const l=document.createElement('div');l.className='links';l.innerHTML='<a href="https://www.linkedin.com/in/chanithu-liyanage/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/chanithuwathmira-glitch/" target="_blank" rel="noopener">GitHub ↗</a>';w.appendChild(l);}msgs.scrollTop=msgs.scrollHeight;await speak(a)}
+sendBtn.onclick=send;sendBtn.addEventListener('touchstart',function(e){e.preventDefault();send()},{passive:false});
+inp.onkeydown=e=>{if(e.key==='Enter')send()};
+voiceBtn.onclick=()=>{voiceOn=!voiceOn;voiceBtn.textContent='Voice: '+(voiceOn?'on':'off');if(!voiceOn&&synth)synth.cancel()};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,listening=false;
+mic.onclick=()=>{if(!SR)return add('n','Voice input is not supported in this browser (try Chrome). Please type instead.');if(listening){rec.stop();return}try{rec=new SR();rec.lang='en-US';rec.interimResults=true;rec.onstart=()=>{listening=true;mic.classList.add('on')};rec.onresult=e=>{inp.value=[...e.results].map(r=>r[0].transcript).join('');if(e.results[e.results.length-1].isFinal)send()};rec.onerror=e=>add('n','Voice input failed. Please type instead.');rec.onend=()=>{listening=false;mic.classList.remove('on')};rec.start()}catch(e){add('n','Could not start the microphone. Please type instead.')}};
+add('b',"Hi, I'm Liana! Ask me about Chanithu's education, skills, leadership or projects. Type below or tap the mic.");
+inp.focus();
+</script>
+</body>
+</html>
