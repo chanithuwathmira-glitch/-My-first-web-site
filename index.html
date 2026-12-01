@@ -1,0 +1,1730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chanithu Liyanage — Digital CV & Portfolio</title>
+<meta name="description" content="A Commerce-stream student building a career across digital, business and technology.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0a09;--bg2:#141210;--ink:#f2ede4;--mute:#a59f94;--or:#ff6a1f;--or2:#ff9a52;--ember:#ffc48a;--deep:#c2410c;
+--glass:rgba(255,255,255,.045);--gb:rgba(255,255,255,.12);
+--grad: linear-gradient(
+  135deg,
+  #ffb86c,
+  #ff9a52 20%,
+  #f97316 40%,
+  #ea580c 60%,
+  #c2410c 80%,
+  #9a3412
+);
+--d:'Anton','Impact','Arial Narrow',sans-serif;--b:'Archivo','Helvetica Neue',Arial,sans-serif;--sh:0 30px 80px -20px rgba(0,0,0,.8)}
+*{box-sizing:border-box;margin:0px;padding:0px}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{background:var(--bg);color:var(--ink);font:600 1.05rem/1.9 var(--b);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:
+radial-gradient(60vw 50vw at 100% -10%,rgba(255,106,31,.22),transparent 60%),
+radial-gradient(50vw 50vw at -10% 40%,rgba(194,65,12,.18),transparent 60%),
+radial-gradient(150vw 40vw at 70% 120%,rgba(247, 129, 27, 0.21),transparent 60%),var(--bg)}
+body::after{content:"";position:fixed;inset: -50%;z-index:90;pointer-events:none;opacity:.08;
+background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--or2);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
+h1,h2,h3{font-family:var(--d);font-weight:400;text-transform:uppercase;line-height:.95;letter-spacing:.01em}
+.glass{background:var(--glass);border:1px solid var(--gb);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:var(--sh);border-radius:22px}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* progress + nav */
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:100}
+nav{position:fixed;top:14px;left:0;right:0;z-index:80;padding:0 clamp(12px,3vw,32px)}
+.pill{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:10px 12px 10px 22px;border-radius:999px;background:rgba(14,12,10,.6);border:1px solid var(--gb);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.logo {
+    font-family: var(--d);
+    font-size: 1.3rem;
+    text-decoration: none;
+    letter-spacing: .05em;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.logo b {
+    color: white;
+    font-weight: 400;
+}
+
+
+.logo-web {
+    background: rgb(255, 132, 0);
+    color: rgb(33, 2, 2);
+    padding: 4px 6px;
+    border-radius: 12px;
+    font-size: 0.80em;
+    font-weight: bold;
+
+    animation: orangeGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes orangeGlow {
+    0% {
+        box-shadow: 0 0 5px rgba(255, 106, 31, 0.3);
+        transform: scale(1);
+    }
+
+    100% {
+        box-shadow: 0 0 25px rgba(240, 136, 52, 0.879);
+        transform: scale(1.03);
+    }
+}
+
+.links{display:flex;gap:2px;align-items:center}
+.links a{text-decoration:none;font-weight:500;font-size:.88rem;padding:8px 14px;border-radius:999px;color:var(--mute);transition:.2s}
+.links a:hover{color:var(--ink);background:var(--glass)}
+.links a.cta{background:var(--grad);color:#120804;font-weight:700;margin-left:6px}
+.burger{display:none;background:var(--glass);border:1px solid var(--gb);color:var(--ink);font:700 .85rem var(--b);padding:9px 16px;border-radius:999px;cursor:pointer}
+@media(max-width:900px){.burger{display:block}
+.links{display:none;position:absolute;top:66px;left:clamp(12px,3vw,32px);right:clamp(12px,3vw,32px);flex-direction:column;align-items:stretch;padding:12px;border-radius:22px;background:rgba(14,12,10,.92);border:1px solid var(--gb);backdrop-filter:blur(20px)}
+.links.open{display:flex}.links a{padding:13px 16px}.links a.cta{margin:6px 0 0;text-align:center}}
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;font:700 .95rem var(--b);text-decoration:none;padding:15px 26px;border-radius:999px;border:1px solid var(--gb);background:var(--glass);color:var(--ink);cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s;backdrop-filter:blur(10px)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 14px 34px -10px rgba(255,106,31,.5);background:rgba(255,255,255,.09)}
+.btn.pri{background:var(--grad);border-color:transparent;color:#120804}
+.btn.pri:hover{box-shadow:0 16px 40px -8px rgba(255,106,31,.75)}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+/* reveal */
+.js .rv{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--dl,0s)}
+.js .rv.in{opacity:1;transform:none}
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:center;padding:130px 0 70px}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,5vw,70px);align-items:center}
+.tag{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;font-weight:700;font-size:.8rem;letter-spacing:.14em}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--or);box-shadow:0 0 12px var(--or);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.hero h1{font-size:clamp(3.6rem,10.5vw,9.4rem);margin:24px 0 18px;line-height:.9}
+.hero h1 span{display:block}
+.type{font-size:clamp(1.05rem,2.2vw,1.5rem);font-weight:500;min-height:1.6em;color:var(--ember)}
+.type::after{content:"";display:inline-block;width:2px;height:1.1em;background:var(--or);margin-left:4px;vertical-align:-.15em;animation:pulse 1s infinite}
+.intro{color:var(--mute);max-width:46ch;margin:16px 0 30px;font-size:1.12rem}
+.portrait{position:relative;max-width:440px;margin:0 auto;width:100%}
+.portrait .halo{position:absolute;inset:-14%;border-radius:50%;background:conic-gradient(from 0deg,#ff6a1f,#ffc48a,#c2410c,#ff9a52,#ff6a1f);filter:blur(70px);opacity:.55;animation:spin 12s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.frame{position:relative;aspect-ratio:4/5;border-radius:28px;overflow:hidden;border:1px solid var(--gb);background:linear-gradient(160deg,#241a14,#0e0c0a 70%);box-shadow:var(--sh);display:grid;place-items:center;text-align:center}
+.frame::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(11,10,9,.85),transparent 45%)}
+.frame svg{width:62%;opacity:.5}
+.frame small{position:absolute;bottom:18px;left:0;right:0;z-index:2;font-weight:700;font-size:.78rem;letter-spacing:.14em;color:var(--mute)}
+.chip{position:absolute;z-index:3;padding:11px 16px;border-radius:16px;font-weight:700;font-size:.85rem;animation:float 6s ease-in-out infinite}
+.chip.a{left:-8%;top:12%}.chip.b{right:-6%;bottom:16%;animation-delay:-3s}
+@keyframes float{50%{transform:translateY(-12px)}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:clamp(36px,6vw,70px);grid-column:1/-1}
+.stat{padding:24px 26px}
+.num{font-family:var(--d);font-size:clamp(2.2rem,5vw,3.8rem);line-height:1;letter-spacing:.02em}
+.stat p{color:var(--mute);font-size:.88rem;margin-top:8px;line-height:1.4}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.portrait{max-width:340px;order:-1}.chip.a{left:0}.chip.b{right:0}.hero{padding-top:110px}}
+@media(max-width:620px){.stats{grid-template-columns:1fr}}
+/* marquee */
+.marq{overflow:hidden;border-block:1px solid var(--gb);background:rgba(255,106,31,.07);padding:20px 0}
+.mt{display:flex;width:max-content;animation:mq 30s linear infinite}
+.mt span{font-family:var(--d);font-size:clamp(1.8rem,5vw,3.4rem);text-transform:uppercase;white-space:nowrap;padding:0 26px;color:transparent;-webkit-text-stroke:1px var(--or2)}
+.mt span:nth-child(even){color:var(--ink);-webkit-text-stroke:0}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* sections */
+section{padding:clamp(80px,11vw,150px) 0;position:relative}
+.sh{margin-bottom:clamp(36px,5vw,70px);max-width:780px}
+.sh small{font-weight:700;font-size:.8rem;letter-spacing:.18em;color:var(--or2);display:block;margin-bottom:14px}
+.sh h2{font-size:clamp(2.8rem,8vw,6.4rem)}
+/* about */
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(24px,5vw,70px)}
+.about p{margin-bottom:1.1em;color:var(--mute);max-width:62ch}
+.about p:first-child{font-size:1.28rem;line-height:1.55;color:var(--ink)}
+.glance{padding:10px 26px;align-self:start}
+.glance h3{font-size:1.6rem;padding:18px 0 8px}
+.glance div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid var(--gb)}
+.glance dt{color:var(--mute);font-size:.88rem}.glance dd{font-weight:700;text-align:right;font-size:.95rem}
+@media(max-width:900px){.about{grid-template-columns:1fr}}
+/* services */
+.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.sv{padding:30px 26px;transition:transform .4s,border-color .4s}
+.sv:hover{transform:translateY(-8px);border-color:rgba(255,106,31,.6)}
+.sv .ic{width:52px;height:52px;border-radius:16px;background:var(--grad);display:grid;place-items:center;margin-bottom:60px;box-shadow:0 10px 30px -8px rgba(255,106,31,.7)}
+.sv .ic svg,.lc .ic svg{width:26px;height:26px;stroke:#120804;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sv h3{font-size:1.7rem;margin-bottom:10px}.sv p{color:var(--mute);font-size:.95rem;line-height:1.55}
+@media(max-width:1000px){.svc{grid-template-columns:1fr 1fr}}@media(max-width:560px){.svc{grid-template-columns:1fr}.sv .ic{margin-bottom:28px}}
+/* timeline */
+.tl{position:relative;max-width:1000px;margin:0 auto}
+.tl::before,.tl .fill{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--gb);transform:translateX(-1px)}
+.tl .fill{background:var(--grad);bottom:auto;height:var(--p,0%);box-shadow:0 0 18px var(--or)}
+.ti{position:relative;width:50%;padding:0 clamp(24px,5vw,60px) 60px 0}
+.ti:nth-child(odd){margin-right:50%}
+.ti:nth-child(even){margin-left:50%;padding:0 0 60px clamp(24px,5vw,60px)}
+.ti::after{content:"";position:absolute;top:36px;right:-8px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--or);box-shadow:0 0 0 6px rgba(255,106,31,.18),0 0 20px var(--or)}
+.ti:nth-child(even)::after{right:auto;left:-8px}
+.card{padding:clamp(22px,3vw,34px)}
+.yr{font-family:var(--d);font-size:clamp(3rem,6vw,4.8rem);line-height:1}
+.card h3{font-size:1.7rem;margin:6px 0 6px}
+.meta{color:var(--mute);font-size:.92rem;margin-bottom:16px}
+.res{display:inline-block;background:var(--grad);color:#120804;font-weight:700;font-size:.85rem;padding:5px 14px;border-radius:999px;margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
+.chips li{display:flex;gap:10px;align-items:center;padding:7px 8px 7px 14px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--gb);font-size:.88rem}
+.chips b{font-family:var(--d);font-weight:400;font-size:1rem;background:var(--grad);color:#120804;width:26px;height:26px;border-radius:50%;display:grid;place-items:center}
+.docs{margin-top:44px;justify-content:center}
+@media(max-width:760px){.tl::before,.tl .fill{left:14px}.ti,.ti:nth-child(even){width:100%;margin:0;padding:0 0 40px 44px}.ti::after,.ti:nth-child(even)::after{left:6px;right:auto}.docs{justify-content:flex-start}}
+/* leadership */
+.lead{display:flex;gap:12px;height:480px;list-style:none}
+.lc{position:relative;flex:1;min-width:0;border-radius:24px;overflow:hidden;padding:26px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:flex .7s cubic-bezier(.2,.7,.2,1),border-color .4s;border:1px solid var(--gb);background:linear-gradient(170deg,rgba(255,255,255,.06),rgba(255,255,255,.015))}
+.lc::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 110%,rgba(255,106,31,.55),transparent 60%);opacity:0;transition:opacity .6s}
+.lc:hover,.lc.open,.lc:focus-visible{flex:3.4;border-color:rgba(255,106,31,.6)}
+.lc:hover::before,.lc.open::before,.lc:focus-visible::before{opacity:1}
+.lc>*{position:relative}
+.lc .n{font-family:var(--d);font-size:3.4rem;line-height:1;color:transparent;-webkit-text-stroke:1px var(--or2)}
+.lc .ic{width:46px;height:46px;border-radius:14px;background:var(--grad);display:grid;place-items:center;margin-top:14px}
+.lc h3{font-size:1.65rem;margin-bottom:6px}
+.lc .when{color:var(--ember);font-weight:700;font-size:.85rem}
+.lc p{color:var(--ink);opacity:0;max-height:0;transition:opacity .5s,max-height .6s;margin-top:0;font-size:.95rem;line-height:1.55;min-width:260px}
+.lc:hover p,.lc.open p,.lc:focus-visible p{opacity:.85;max-height:140px;margin-top:12px}
+.lc .tx{min-width:0;overflow:hidden}
+@media(max-width:900px){.lead{flex-direction:column;height:auto}.lc{flex:none;min-height:0}.lc p{opacity:.85;max-height:none;margin-top:12px;min-width:0}.lc .n{font-size:2.4rem}}
+/* skills */
+.sk{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.sc{padding:28px;display:flex;gap:22px;align-items:center}
+.ring{position:relative;flex:none;width:96px;height:96px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:7;stroke-linecap:round}
+.ring .t{stroke:rgba(255,255,255,.08)}
+.ring .v{stroke:url(#g);stroke-dasharray:264;stroke-dashoffset:264;transition:stroke-dashoffset 1.8s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(0 0 6px rgba(255,106,31,.7))}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--d);font-size:1.4rem}
+.sc h3{font-size:1.35rem;margin-bottom:6px;line-height:1}.sc p{color:var(--mute);font-size:.88rem;line-height:1.45}
+.note{margin-top:18px;color:var(--mute);font-size:.88rem}
+@media(max-width:1000px){.sk{grid-template-columns:1fr 1fr}}@media(max-width:620px){.sk{grid-template-columns:1fr}}
+/* projects */
+.pj{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pc{padding:16px 16px 26px;display:flex;flex-direction:column;gap:14px}
+.bw{border-radius:14px;overflow:hidden;border:1px solid var(--gb);background:#0e0c0a}
+.bt{display:flex;gap:6px;align-items:center;padding:10px 12px;background:#1b1815}
+.bt i{width:9px;height:9px;border-radius:50%;background:#3b352e}.bt i:first-child{background:#ff6a1f}
+.bt em{margin-left:10px;flex:1;font-style:normal;font-size:.7rem;color:var(--mute);background:#0e0c0a;border-radius:999px;padding:3px 12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.scr{aspect-ratio:16/10;overflow:hidden;position:relative}
+.scr>div{position:absolute;inset:0;padding:18px;transition:transform .9s cubic-bezier(.2,.7,.2,1);transform-origin:50% 0;display:flex;flex-direction:column;gap:8px}
+.pc:hover .scr>div{transform:scale(1.14)}
+.mk{height:8px;border-radius:4px;background:rgba(255,255,255,.14)}
+.mk.o{background:var(--grad);height:26px;width:55%;border-radius:6px}
+.mk.w{width:80%}.mk.s{width:45%}
+.blk{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:6px}.blk b{height:46px;border-radius:8px;background:rgba(255,255,255,.07);border:1px solid var(--gb)}
+.soon{display:grid;place-items:center;height:100%;font-family:var(--d);font-size:2rem;color:transparent;-webkit-text-stroke:1px var(--or2);text-align:center}
+.pb{padding:0 10px;display:flex;flex-direction:column;gap:10px;flex:1}
+.st{align-self:flex-start;font-weight:700;font-size:.75rem;letter-spacing:.12em;padding:4px 12px;border-radius:999px;border:1px solid var(--gb)}
+.st.live{background:var(--grad);color:#120804;border-color:transparent}
+.pb h3{font-size:1.7rem}.pb p{color:var(--mute);font-size:.95rem;flex:1}
+.pb .btn{align-self:flex-start;padding:11px 18px;font-size:.82rem}
+@media(max-width:1000px){.pj{grid-template-columns:1fr}}
+/* big cta */
+.big{text-align:center;padding:clamp(60px,9vw,130px) 24px;border-radius:36px;position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(255,154,82,.2),rgba(255,106,31,.12) 40%,rgba(194,65,12,.25));border:1px solid rgba(255,154,82,.35)}
+.big::before{content:"";position:absolute;width:70%;aspect-ratio:1;left:15%;top:-60%;background:radial-gradient(circle,rgba(255,106,31,.5),transparent 65%);filter:blur(40px)}
+.big>*{position:relative}
+.big h2{font-size:clamp(2.8rem,9.5vw,8rem);margin-bottom:22px}
+.big p{color:var(--ink);opacity:.75;max-width:48ch;margin:0 auto 34px;font-size:1.12rem}
+.big .row{justify-content:center}
+/* contact */
+.ct{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(22px,4vw,50px)}
+.cl{list-style:none;padding:12px 28px}
+.cl li{padding:18px 0;border-bottom:1px solid var(--gb);display:flex;flex-direction:column}
+.cl li:last-child{border:0}
+.cl span{color:var(--mute);font-size:.8rem;letter-spacing:.1em}
+.cl a,.cl b{font-weight:700;font-size:1.08rem;word-break:break-word;text-decoration:none}
+.cl a:hover{color:var(--or2)}
+form{padding:clamp(22px,3vw,36px)}
+form label{display:block;font-weight:700;font-size:.85rem;margin-bottom:8px}
+form input,form textarea{width:100%;background:rgba(0,0,0,.35);border:1px solid var(--gb);color:var(--ink);font:inherit;padding:14px 16px;margin-bottom:20px;border-radius:14px;transition:border-color .2s,box-shadow .2s}
+form input:focus,form textarea:focus{outline:0;border-color:var(--or);box-shadow:0 0 0 4px rgba(255,106,31,.18)}
+form textarea{min-height:150px;resize:vertical}
+@media(max-width:860px){.ct{grid-template-columns:1fr}}
+/* footer */
+footer{padding:60px 0 40px;border-top:1px solid var(--gb)}
+footer .t{font-family:var(--d);font-size:clamp(2.4rem,9vw,7.5rem);line-height:.95;text-transform:uppercase}
+footer .row{justify-content:space-between;align-items:center;margin-top:30px;color:var(--mute);font-size:.88rem}
+#top{
+  position:fixed;
+  left:50%;
+  bottom:14px;
+  transform:translateX(-50%) translateY(10px) scale(.9);
+  z-index:85;
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  background:rgba(255,106,31,.22);
+  border:1px solid rgba(255,154,82,.55);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  color:#ffc48a;
+  font:700 1.15rem var(--b);
+  cursor:pointer;
+  opacity:0;
+  pointer-events:none;
+  transition:.35s cubic-bezier(.22,1,.36,1);
+  box-shadow:0 10px 30px -6px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.25);
+}
+#top.show{
+  opacity:1;
+  pointer-events:auto;
+  transform:translateX(-50%) translateY(0) scale(1);
+}
+#top:hover{
+  background:rgba(255,106,31,.45);
+  color:#fff;
+  box-shadow:0 0 22px rgba(255,106,31,.55);
+}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#120804;font-weight:700;padding:13px 22px;border-radius:999px;z-index:95;opacity:0;pointer-events:none;transition:.3s;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}}
+.chip img {
+  width: 35px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+/* Logo and Text Slide Animation */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  overflow: hidden;
+}
+
+.chip img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  flex-shrink: 0;
+  z-index: 2;
+}
+/* Chip layout */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Fixed logo */
+
+.chip-logo {
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+}
+
+.chip-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Logo */
+.chip-logo {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 3;
+  background: inherit;
+}
+
+.chip-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+/* Chip layout */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Fixed logo */
+
+.chip-logo {
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+}
+
+.chip-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+* Logo and Text Animation */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+}
+
+/* Fixed logo */
+
+.chip img {
+  width: 35px;
+  height: 40px;
+  object-fit: contain;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 2;
+}
+
+/* Text clipping area */
+
+.chip-label {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* Sliding text */
+
+.chip-label span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateX(-100%);
+  animation: logoTextReveal 1.4s cubic-bezier(.16, 1, .3, 1) forwards;
+  animation-delay: .5s;
+}
+@keyframes logoTextReveal {
+  from {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+.stat {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+/* CINEMATIC FLOATING PARTICLES */
+
+#particles-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  display: block;
+}
+/* =========================================
+   CINEMATIC WHITE TO ORANGE TEXT REVEAL
+========================================= */
+
+/* Default: white text before presentation */
+.scroll-gradient {
+    position: relative;
+    display: inline-block;
+
+    color: #ffffff !important;
+    background: none !important;
+    -webkit-text-fill-color: #ffffff !important;
+
+    transition: none;
+}
+
+/* Orange gradient layer */
+.scroll-gradient::after {
+    content: attr(data-reveal-text);
+
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        90deg,
+        #9a3412 0%,
+        #c2410c 20%,
+        #ea580c 40%,
+        #f97316 60%,
+        #ff9a52 80%,
+        #ffb86c 100%
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    clip-path: inset(0 100% 0 0);
+
+    pointer-events: none;
+    white-space: inherit;
+}
+
+/* Presentation starts */
+.scroll-gradient.revealed::after {
+    animation: orangeTextPresentation
+        2.5s cubic-bezier(.16, 1, .3, 1) forwards;
+}
+
+/* White text gradually becomes orange */
+@keyframes orangeTextPresentation {
+
+    0% {
+        clip-path: inset(0 100% 0 0);
+    }
+
+    100% {
+        clip-path: inset(0 0 0 0);
+    }
+
+}
+
+/* H1 presentation */
+.hero h1 .scroll-gradient.revealed::after {
+    animation-duration: 3.5s;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+
+    .scroll-gradient::after {
+        clip-path: inset(0 0 0 0);
+    }
+
+    .scroll-gradient.revealed::after {
+        animation: none;
+    }
+
+}
+
+/* -----------------------------------------
+   P ANIMATION
+----------------------------------------- */
+
+.hero .cv-action {
+    opacity: 0;
+    animation: cvButtonEntrance 1.5s cubic-bezier(.16, 1, .3, 1) both;
+}
+
+/* First button */
+.hero .cv-action:nth-child(1) {
+    animation-delay: 1s;
+}
+
+/* Second button */
+.hero .cv-action:nth-child(2) {
+    animation-delay: 1.15s;
+}
+
+
+/* -----------------------------------------
+   HERO BUTTONS - CINEMATIC ENTRANCE
+----------------------------------------- */
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.hero .cv-action {
+    opacity: 0;
+    animation: cvButtonEntrance 1.6s cubic-bezier(.16, 1, .3, 1) both;
+}
+
+/* Download CV */
+.hero .cv-action:nth-child(1) {
+    animation-delay: 1s;
+}
+
+/* Copy CV Summary */
+.hero .cv-action:nth-child(2) {
+    animation-delay: 1.15s;
+}
+
+/* Cinematic animation */
+@keyframes cvButtonEntrance {
+
+    0% {
+        opacity: 0;
+        translate: 0 45px;
+        scale: 1.45;
+        rotate: -6deg;
+        filter: blur(8px);
+    }
+
+    35% {
+        opacity: 1;
+        translate: 0 -12px;
+        scale: 1.18;
+        rotate: 5deg;
+        filter: blur(0);
+    }
+
+    55% {
+        translate: 0 5px;
+        scale: .94;
+        rotate: -3deg;
+    }
+
+    72% {
+        translate: 0 -3px;
+        scale: 1.04;
+        rotate: 2deg;
+    }
+
+    88% {
+        translate: 0 1px;
+        scale: .99;
+        rotate: -1deg;
+    }
+
+    100% {
+        opacity: 1;
+        translate: 0 0;
+        scale: 1;
+        rotate: 0deg;
+        filter: blur(0);
+    }
+}
+
+/* Mobile spacing */
+@media(max-width:500px) {
+    .hero-actions {
+        gap: 10px;
+    }
+
+    .hero-actions .btn {
+        padding: 13px 18px;
+        font-size: .85rem;
+    }
+}
+
+/* Accessibility */
+@media(prefers-reduced-motion: reduce) {
+    .hero .cv-action {
+        animation: none;
+        opacity: 1;
+        translate: none;
+        scale: 1;
+        rotate: none;
+        filter: none;
+    }
+}
+/* NAV FIX - nav එක හැම වෙලාවෙම උඩ fixed */
+.top{
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 200 !important;
+  transform: none !important;
+}
+/* PARTICLES BEHIND TEXT */
+#particles-bg{
+  z-index: 0 !important;
+  pointer-events: none !important;
+}
+section, footer{
+  position: relative;
+  z-index: 1;
+}
+h1, h2{
+  position: relative;
+  z-index: 2;
+}
+
+</style>
+</head>
+<body>
+    <canvas id="particles-bg"></canvas>
+<script>document.documentElement.classList.add('js')</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc48a"/><stop offset=".5" stop-color="#ff6a1f"/><stop offset="1" stop-color="#c2410c"/></linearGradient></defs></svg>
+<div id="bar"></div>
+
+<nav>
+ <div class="pill">
+  <a class="logo" href="#home"><b>CHANITHU</b><span class="logo-web">WEB</span></a>
+  <button class="burger" id="burger" aria-expanded="false">Menu</button>
+  <div class="links" id="links">
+   <a href="#home">home</a><a href="#about">About</a><a href="#education">Education</a><a href="#leadership">Leadership</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a class="cta" href="#contact">Contact</a>
+  </div>
+ </div>
+</nav>
+
+<header class="hero" id="home">
+ <div class="wrap">
+  <div>
+   <span class="tag glass rv"><i></i>DIGITAL CV & PORTFOLIO</span>
+   <h1 class="rv" style="--dl:.1s"><span>Chanithu</span><span class="grad scroll-gradient">Liyanage</span></h1>
+   <div class="type rv" style="--dl:.2s" id="type" aria-label="Commerce • Digital • Technology">Commerce • Digital • Technology</div>
+   <p class="intro rv" style="--dl:.3s">A Commerce-stream student building a career across digital, business and technology — grounded in strong academics and school leadership.</p>
+   
+<div class="hero-actions">
+
+    <a href="#" id="dl" class="btn pri cv-action" download="cv.jpeg">
+        Download CV
+    </a>
+
+    <button type="button" id="copy" class="btn cv-action">
+        Copy CV Summary
+    </button>
+
+</div>
+
+  </div>
+  <div class="portrait rv" style="--dl:.25s">
+   <div class="halo"></div>
+   <!-- To add your photo: replace the <svg> and <small> inside .frame with <img src="your-photo.jpg" alt="Chanithu Liyanage" style="width:100%;height:100%;object-fit:cover"> -->
+   <div class="frame">
+  <img 
+    src="photo.png" 
+    alt="Chanithu Liyanage"
+    style="width:100%;height:100%;object-fit:cover"
+  >
+</div>
+
+<div class="chip glass a">
+  <img src="ruhuna-logo-FINAL.png" alt="University of Ruhuna Logo">
+  <div class="chip-label">
+    <span>University of Ruhuna</span>
+  </div>
+</div>
+
+<div class="chip glass b">
+  <img src="loyola-college-bopitiya-logo.png" alt="Loyola College Logo">
+  <div class="chip-label">
+    <span>Loyola College Bopitiya</span>
+  </div>
+</div>
+
+</div>
+  <div class="stats">
+   <div class="stat glass rv"><div class="num grad"><span data-n="2">0</span>A <span data-n="1">0</span>B</div><p>G.C.E. Advanced Level 2025</p></div>
+   <div class="stat glass rv" style="--dl:.1s"><div class="num grad"><span data-n="7">0</span>A <span data-n="1">0</span>B <span data-n="1">0</span>C</div><p>G.C.E. Ordinary Level 2022/2023</p></div>
+   <div class="stat glass rv" style="--dl:.2s"><div class="num grad"><span data-n="5">0</span></div><p>Leadership Roles</p></div>
+  </div>
+ </div>
+</header>
+
+<div class="marq" aria-hidden="true"><div class="mt" id="mt"></div></div>
+
+<section id="about">
+ <div class="wrap">
+  <div class="sh rv"><small>ABOUT</small><h2>Professional <span class="grad scroll-gradient">Summary</span></h2></div>
+  <div class="about">
+   <div class="rv">
+    <p>I am a Commerce-stream student from Loyola College, with a strong academic record across both Advanced and Ordinary Level examinations. My time at school was shaped as much outside the classroom as inside it — through leadership, scouting, sport, media and debate.</p>
+    <p>As Senior Prefect, I learned responsibility, consistency and how to represent a school community. As a team member — on the field, in a troop and in a media unit — I learned preparation, communication and working for a shared result.</p>
+    <p>Now, I am building a career across digital, business and technology. My focus stays simple — Learn. Grow. Achieve.</p>
+   </div>
+   <aside class="glance glass rv" style="--dl:.15s">
+    <h3>At a Glance</h3>
+    <dl>
+     <div><dt>Current path</dt><dd>University of Ruhuna</dd></div>
+     <div><dt>Stream</dt><dd>Commerce</dd></div>
+     <div><dt>School</dt><dd>Loyola College, Bopitiya</dd></div>
+     <div><dt>A/L 2025</dt><dd>Accounting A, Business Studies A, Economics B</dd></div>
+     <div><dt>Focus</dt><dd>Digital • Business • Technology</dd></div>
+     <div><dt>Location</dt><dd>Wattala, Sri Lanka</dd></div>
+    </dl>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<section id="services">
+ <div class="wrap">
+  <div class="sh rv"><small>SERVICES</small><h2>What I <span class="grad scroll-gradient">Do</span></h2></div>
+  <div class="svc">
+   <div class="sv glass rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></div><h3>Web Development</h3><p>HTML, CSS, JavaScript</p></div>
+   <div class="sv glass rv" style="--dl:.08s"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/></svg></div><h3>UI / UX Design</h3><p>Clear layouts, readable type, accessible structure</p></div>
+   <div class="sv glass rv" style="--dl:.16s"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div><h3>Accounting &amp; Business Studies</h3><p>Commerce-stream foundation</p></div>
+   <div class="sv glass rv" style="--dl:.24s"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M17 5a3.5 3.5 0 010 7M22 20c0-3-1.5-5-4-5.7"/></svg></div><h3>Leadership &amp; Communication</h3><p>Prefect, debate &amp; media experience</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="education">
+ <div class="wrap">
+  <div class="sh rv"><small>EDUCATION</small><h2>The <span class="grad scroll-gradient">Timeline</span></h2></div>
+  <div class="tl" id="tl">
+   <div class="fill"></div>
+   <div class="ti rv">
+    <div class="card glass">
+     <div class="yr grad">22/23</div><h3>G.C.E. Ordinary Level</h3>
+     <div class="meta">Nine subjects • Nayakakanda Archbishops College</div>
+     <div class="res">Result: 7 A's, 1 B, 1 C</div>
+     <ul class="chips"><li>Mathematics <b>A</b></li><li>Science <b>A</b></li><li>Commerce <b>A</b></li><li>Sinhala <b>A</b></li><li>History <b>A</b></li><li>Health Science <b>A</b></li><li>Religion <b>A</b></li><li>English <b>B</b></li><li>Art <b>C</b></li></ul>
+    </div>
+   </div>
+   <div class="ti rv">
+    <div class="card glass">
+     <div class="yr grad">2025</div><h3>G.C.E. Advanced Level</h3>
+     <div class="meta">Commerce Stream • Loyola College, Bopitiya</div>
+     <div class="res">Result: 2 A's, 1 B</div>
+     <ul class="chips"><li>Accounting <b>A</b></li><li>Business Studies <b>A</b></li><li>Economics <b>B</b></li></ul>
+    </div>
+   </div>
+   <div class="ti rv">
+    <div class="card glass">
+     <div class="yr grad">NOW</div><h3>University of Ruhuna</h3>
+     <div class="meta">Current path</div>
+    </div>
+   </div>
+  </div>
+  <div class="row docs rv">
+   <a class="btn" href="#" data-ph="Campus Selection Letter">View Campus Selection Letter (PDF)</a>
+   <a class="btn" href="#" data-ph="A/L Result Sheet">View A/L Result Sheet (PDF)</a>
+  </div>
+ </div>
+</section>
+
+<section id="leadership">
+ <div class="wrap">
+  <div class="sh rv"><small>LEADERSHIP &amp; ACTIVITIES</small><h2>5 <span class="grad scroll-gradient">Roles</span></h2></div>
+  <ul class="lead rv" id="lead">
+   <li class="lc" tabindex="0"><div><div class="n">01</div><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/></svg></div></div><div class="tx"><h3>Senior Prefect</h3><div class="when">2022-2023 • Nayakakanda Archbishops College</div><p>A school leadership role built on responsibility, discipline and service to the school community.</p></div></li>
+   <li class="lc" tabindex="0"><div><div class="n">02</div><div class="ic"><svg viewBox="0 0 24 24"><path d="M2 20L12 4l10 16zM12 4v16"/></svg></div></div><div class="tx"><h3>Member, Scout Troop</h3><div class="when">School years</div><p>Teamwork, outdoor discipline and learning through service and shared responsibility.</p></div></li>
+   <li class="lc" tabindex="0"><div><div class="n">03</div><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M6 5c4 4 4 10 0 14M18 5c-4 4-4 10 0 14"/></svg></div></div><div class="tx"><h3>Member, Under-19 Cricket Team</h3><div class="when">School years</div><p>Match discipline, preparation and playing a defined role for the team.</p></div></li>
+   <li class="lc" tabindex="0"><div><div class="n">04</div><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l1.5-3h5L16 7"/></svg></div></div><div class="tx"><h3>Member, Media Unit</h3><div class="when">Loyola College</div><p>Helping present school life and events clearly through media and communication.</p></div></li>
+   <li class="lc" tabindex="0"><div><div class="n">05</div><div class="ic"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v4"/></svg></div></div><div class="tx"><h3>Member, Debate Team</h3><div class="when">Loyola College</div><p>Structured thinking, evidence, listening and confident public speaking.</p></div></li>
+  </ul>
+ </div>
+</section>
+
+<section id="skills">
+ <div class="wrap">
+  <div class="sh rv"><small>SKILLS</small><h2>Skill <span class="grad scroll-gradient">Set</span></h2></div>
+  <div class="sk">
+   <div class="sc glass rv"><div class="ring" data-l="80"><svg viewBox="0 0 100 100"><circle class="t" cx="50" cy="50" r="42"/><circle class="v" cx="50" cy="50" r="42"/></svg><span>0%</span></div><div><h3>Web Development</h3><p>HTML, CSS, JavaScript</p></div></div>
+   <div class="sc glass rv" style="--dl:.08s"><div class="ring" data-l="75"><svg viewBox="0 0 100 100"><circle class="t" cx="50" cy="50" r="42"/><circle class="v" cx="50" cy="50" r="42"/></svg><span>0%</span></div><div><h3>UI / UX Design</h3><p>Clear layouts, readable type, accessible structure</p></div></div>
+   <div class="sc glass rv" style="--dl:.16s"><div class="ring" data-l="85"><svg viewBox="0 0 100 100"><circle class="t" cx="50" cy="50" r="42"/><circle class="v" cx="50" cy="50" r="42"/></svg><span>0%</span></div><div><h3>Accounting &amp; Business Studies</h3><p>Commerce-stream foundation</p></div></div>
+   <div class="sc glass rv"><div class="ring" data-l="85"><svg viewBox="0 0 100 100"><circle class="t" cx="50" cy="50" r="42"/><circle class="v" cx="50" cy="50" r="42"/></svg><span>0%</span></div><div><h3>Leadership &amp; Communication</h3><p>Prefect, debate &amp; media experience</p></div></div>
+   <div class="sc glass rv" style="--dl:.08s"><div class="ring" data-l="85"><svg viewBox="0 0 100 100"><circle class="t" cx="50" cy="50" r="42"/><circle class="v" cx="50" cy="50" r="42"/></svg><span>0%</span></div><div><h3>Teamwork &amp; Problem Solving</h3><p>Scouts, cricket &amp; group work</p></div></div>
+   <div class="sc glass rv" style="--dl:.16s"><div class="ring" data-l="70"><svg viewBox="0 0 100 100"><circle class="t" cx="50" cy="50" r="42"/><circle class="v" cx="50" cy="50" r="42"/></svg><span>0%</span></div><div><h3>Git &amp; GitHub</h3><p>Publishing and versioning this site</p></div></div>
+  </div>
+  <p class="note">Levels are self-assessed.</p>
+ </div>
+</section>
+
+<section id="projects">
+ <div class="wrap">
+  <div class="sh rv"><small>PROJECTS</small><h2>Selected <span class="grad scroll-gradient">Work</span></h2></div>
+  <div class="pj">
+   <article class="pc glass rv">
+    <div class="bw"><div class="bt"><i></i><i></i><i></i><em>chanithuwathmira-glitch.github.io</em></div><div class="scr"><div><div class="mk o"></div><div class="mk w"></div><div class="mk s"></div><div class="blk"><b></b><b></b><b></b></div><div class="mk w"></div></div></div></div>
+    <div class="pb"><span class="st live">LIVE</span><h3>Digital CV Website</h3><p>My CV, education and leadership presented as a clear, readable one-page site.</p><a class="btn" href="https://chanithuwathmira-glitch.github.io" target="_blank" rel="noopener">chanithuwathmira-glitch.github.io</a></div>
+   </article>
+   <article class="pc glass rv" style="--dl:.1s">
+    <div class="bw"><div class="bt"><i></i><i></i><i></i><em>this site</em></div><div class="scr"><div><div class="mk o" style="width:70%"></div><div class="mk s"></div><div class="blk"><b></b><b></b><b></b></div><div class="blk"><b></b><b></b><b></b></div></div></div></div>
+    <div class="pb"><span class="st">THIS SITE</span><h3>Personal Portfolio Website</h3><p>CV and portfolio combined — one home for the journey, skills and achievements.</p></div>
+   </article>
+   <article class="pc glass rv" style="--dl:.2s">
+    <div class="bw"><div class="bt"><i></i><i></i><i></i><em>coming soon</em></div><div class="scr"><div><div class="soon">Next Build</div></div></div></div>
+    <div class="pb"><span class="st">COMING SOON</span><h3>Future Project</h3><p>The next build will use the same foundation: useful, clear and well-made for real people.</p></div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section style="padding-top:0">
+ <div class="wrap">
+  <div class="big rv">
+   <h2>Learn. Grow.<br><span class="grad scroll-gradient">Achieve.</span></h2>
+   <p>Building a career across digital, business and technology.</p>
+   <div class="row"><a class="btn pri" href="#contact">Get in touch</a><button class="btn" id="copy2">Copy CV summary</button></div>
+  </div>
+ </div>
+</section>
+
+<section id="contact" style="padding-top:0">
+ <div class="wrap">
+  <div class="sh rv"><small>CONTACT</small><h2>Get In <span class="grad scroll-gradient">Touch</span></h2></div>
+  <div class="ct">
+   <ul class="cl glass rv">
+    <li><span>EMAIL</span><a href="mailto:chanithuwathmira@gmail.com">chanithuwathmira@gmail.com</a></li>
+    <li><span>LINKEDIN</span><a href="https://linkedin.com/in/chanithu-liyanage" target="_blank" rel="noopener">linkedin.com/in/chanithu-liyanage</a></li>
+    <li><span>GITHUB PAGES</span><a href="https://chanithuwathmira-glitch.github.io" target="_blank" rel="noopener">chanithuwathmira-glitch.github.io</a></li>
+    <li><span>UNIVERSITY</span><a href="https://www.ruh.ac.lk/" target="_blank" rel="noopener">University of Ruhuna</a></li>
+    <li><span>LOCATION</span><a href="https://maps.app.goo.gl/79HRvDjJ84wCLzN19" target="_blank" rel="noopener">Wattala, Sri Lanka</a></li>
+   </ul>
+   <form id="form" class="glass rv" style="--dl:.12s">
+
+    <label for="n">Name</label>
+    <input
+        id="n"
+        name="name"
+        type="text"
+        required
+        autocomplete="name"
+        placeholder="Your name"
+    >
+
+    <label for="e">Email</label>
+    <input
+        id="e"
+        name="email"
+        type="email"
+        required
+        autocomplete="email"
+        placeholder="Your email address"
+    >
+
+    <label for="m">Message</label>
+    <textarea
+        id="m"
+        name="message"
+        required
+        placeholder="Write your message here..."
+    ></textarea>
+
+    <button class="btn pri" id="sendBtn" type="submit">
+        Send message
+    </button>
+
+    <p id="formStatus" aria-live="polite"></p>
+
+</form>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <div class="t">Learn • Grow • <span class="grad scroll-gradient">Achieve</span></div>
+  <div class="row"><span>© 2026 Chanithu Liyanage • Digital CV &amp; Portfolio</span><a href="#home">Back to top</a></div>
+ </div>
+</footer>
+
+<button id="top" aria-label="Back to top">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const CV=`CHANITHU LIYANAGE
+Digital CV & Portfolio
+Commerce Stream | Aspiring Professional
+University of Ruhuna
+
+EDUCATION
+G.C.E. A/L 2025 - Commerce
+Loyola College, Bopitiya
+Accounting - A
+Business Studies - A
+Economics - B
+
+G.C.E. O/L 2022/2023
+Nayakakanda Archbishops College
+Maths - A | Science - A
+Commerce - A | Sinhala - A
+History - A | Health Science - A
+Religion - A | English - B | Art - C
+
+LEADERSHIP
+Senior Prefect - Archbishops College (2022-2023)
+Scout Troop | U19 Cricket Team
+Media Unit | Debate Team
+
+SKILLS
+Accounting | Business Studies
+Leadership | Teamwork | Communication
+
+CONTACT
+Email: chanithuwathmira@gmail.com
+GitHub: https://chanithuwathmira-glitch.github.io/
+Portfolio: https://chanithuwathmira-glitch.github.io/chanithu-portfolio/`;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],toast=$('#toast');let tt;
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function say(t){toast.textContent=t;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),2400)}
+async function cp(){try{await navigator.clipboard.writeText(CV);say('CV summary copied')}catch(e){const a=document.createElement('textarea');a.value=CV;document.body.appendChild(a);a.select();try{document.execCommand('copy');say('CV summary copied')}catch(x){say('Copy failed. Select and copy manually.')}a.remove()}}
+
+/* COPY CV SUMMARY BUTTONS */
+$('#copy').onclick = cp;
+$('#copy2').onclick = cp;
+
+/* DOWNLOAD CV */
+$('#dl').onclick = (e) => {
+
+    e.preventDefault();
+
+    const blob = new Blob([CV], {
+        type: 'text/plain'
+    });
+
+    const url = URL.createObjectURL(blob);
+
+    const a = document.createElement('a');
+
+    a.href = url;
+    a.download = 'cv.jpeg';
+
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+    say('CV downloaded');
+};
+
+$$('[data-ph]').forEach(a=>a.onclick=e=>{e.preventDefault();say(a.dataset.ph+' PDF: add your file link here')});
+const lk=$('#links'),bg=$('#burger');
+bg.onclick=()=>bg.setAttribute('aria-expanded',lk.classList.toggle('open'));
+lk.onclick=e=>{if(e.target.tagName==='A'){lk.classList.remove('open');bg.setAttribute('aria-expanded','false')}};
+/* marquee */
+const words=['LEARN','GROW','ACHIEVE','DIGITAL','BUSINESS','TECHNOLOGY'];
+$('#mt').innerHTML=[...words,...words,...words,...words].map(w=>'<span>'+w+' •</span>').join('');
+/* typing */
+(function(){const el=$('#type'),full='Commerce • Digital • Technology';if(RM)return;let i=0,del=false;el.textContent='';
+(function tick(){el.textContent=full.slice(0,i);if(!del&&i===full.length){del=true;return setTimeout(tick,2200)}
+if(del&&i===0){del=false;return setTimeout(tick,500)}i+=del?-1:1;setTimeout(tick,del?35:80)})()})();
+/* counters, rings, reveal */
+function count(el){const n=+el.dataset.n,t=1400,s=performance.now();(function f(now){const p=Math.min((now-s)/t,1);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(s)}
+function ring(r){const l=+r.dataset.l,v=r.querySelector('.v'),sp=r.querySelector('span');v.style.strokeDashoffset=264*(1-l/100);
+const s=performance.now();(function f(now){const p=Math.min((now-s)/1800,1);sp.textContent=Math.round(l*(1-Math.pow(1-p,3)))+'%';if(p<1)requestAnimationFrame(f)})(s)}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('in');
+t.querySelectorAll('[data-n]').forEach(count);if(t.querySelector('.ring'))ring(t.querySelector('.ring'));io.unobserve(t)}),{threshold:.2});
+$$('.rv').forEach(el=>io.observe(el));
+if(RM){$$('[data-n]').forEach(e=>e.textContent=e.dataset.n);$$('.ring').forEach(r=>{r.querySelector('.v').style.strokeDashoffset=264*(1-r.dataset.l/100);r.querySelector('span').textContent=r.dataset.l+'%'})}
+/* leadership tap on touch */
+$$('.lc').forEach(c=>c.addEventListener('click',()=>{$$('.lc').forEach(o=>o!==c&&o.classList.remove('open'));c.classList.toggle('open')}));
+/* =========================================
+   SCROLL + CINEMATIC TEXT PRESENTATION
+========================================= */
+
+const tp = $('#top'),
+      tl = $('#tl'),
+      bar = $('#bar');
+
+function sc() {
+
+    const h = document.documentElement,
+          y = scrollY;
+
+    // Page scroll progress
+    bar.style.width =
+        (y / (h.scrollHeight - innerHeight) * 100) + '%';
+
+    // Back to top button
+    tp.classList.toggle('show', y > 700);
+
+    // Timeline progress
+    const r = tl.getBoundingClientRect();
+
+    const p = Math.min(
+        Math.max((innerHeight * .6 - r.top) / r.height, 0),
+        1
+    );
+
+    tl.style.setProperty('--p', p * 100 + '%');
+}
+
+addEventListener('scroll', sc, { passive: true });
+sc();
+
+tp.onclick = () => scrollTo({
+    top: 0,
+    behavior: 'smooth'
+});
+
+
+/* -----------------------------------------
+   PREPARE TEXT FOR COLOR PRESENTATION
+----------------------------------------- */
+
+$$('.scroll-gradient').forEach(el => {
+
+    // Save the original word for the gradient overlay
+    el.setAttribute('data-reveal-text', el.textContent);
+
+});
+
+
+
+
+/* -----------------------------------------
+   H1 - CINEMATIC PRESENTATION
+----------------------------------------- */
+
+const heroName = $('.hero h1 .scroll-gradient');
+
+function playHeroPresentation() {
+
+    if (!heroName || RM) return;
+
+    const heroContainer = heroName.closest('.rv');
+
+    // Wait until the hero section becomes visible
+    if (heroContainer && !heroContainer.classList.contains('in')) {
+        requestAnimationFrame(playHeroPresentation);
+        return;
+    }
+
+    // Reset animation
+    heroName.classList.remove('revealed');
+
+    // Force browser to restart animation
+    void heroName.offsetWidth;
+
+    // Play animation again
+    heroName.classList.add('revealed');
+}
+
+// Play when page loads or returns from browser cache
+window.addEventListener('pageshow', () => {
+    setTimeout(playHeroPresentation, 500);
+});
+
+// Replay when clicking Home or Logo links
+$$('a[href="#home"]').forEach(link => {
+    link.addEventListener('click', () => {
+        setTimeout(playHeroPresentation, 500);
+    });
+});
+
+/* -----------------------------------------
+   H2 - DIRECTION AWARE PRESENTATION
+----------------------------------------- */
+
+const h2Reveal = $$('h2 .scroll-gradient');
+
+let lastScrollY = window.scrollY;
+
+function checkH2Presentation() {
+
+    const currentScrollY = window.scrollY;
+
+    const scrollingDown = currentScrollY > lastScrollY;
+    const scrollingUp = currentScrollY < lastScrollY;
+
+    h2Reveal.forEach(heading => {
+
+        const rect = heading.getBoundingClientRect();
+
+        // Reset when the heading completely leaves the screen
+        if (rect.bottom < 0 || rect.top > innerHeight) {
+            heading.classList.remove('revealed');
+        }
+
+        // Scroll DOWN: trigger near the middle of the screen
+        if (
+            scrollingDown &&
+            rect.top < innerHeight * 0.55 &&
+            rect.bottom > innerHeight * 0.25
+        ) {
+
+            if (!heading.classList.contains('revealed')) {
+                heading.classList.add('revealed');
+            }
+
+        }
+
+        // Scroll UP: trigger as heading enters from the top
+        if (
+            scrollingUp &&
+            rect.top >= 0 &&
+            rect.top < innerHeight * 0.25 &&
+            rect.bottom > 0
+        ) {
+
+            if (!heading.classList.contains('revealed')) {
+                heading.classList.add('revealed');
+            }
+
+        }
+
+    });
+
+    lastScrollY = currentScrollY;
+}
+
+// Listen to scrolling in either direction
+window.addEventListener('scroll', checkH2Presentation, {
+    passive: true
+});
+
+// Check initial position
+checkH2Presentation();
+</script>
+<script>
+const canvas = document.getElementById("particles-bg");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+let width, height;
+
+const mouse = {
+  x: null,
+  y: null
+};
+
+// Resize Canvas
+function resizeCanvas() {
+  width = canvas.width = window.innerWidth;
+  height = canvas.height = window.innerHeight;
+
+  createParticles();
+}
+
+// Particle Class
+class Particle {
+  constructor() {
+    this.reset();
+  }
+
+  reset() {
+    this.x = Math.random() * width;
+    this.y = Math.random() * height;
+
+    this.size = Math.random() * 2 + 0.5;
+
+    this.speedX = (Math.random() - 0.5) * 0.35;
+    this.speedY = (Math.random() - 0.5) * 0.35;
+
+    this.opacity = Math.random() * 0.6 + 0.2;
+
+    this.color = Math.random() > 0.5
+      ? "255, 106, 31"
+      : "255, 196, 138";
+
+    this.glow = Math.random() * 15 + 5;
+  }
+
+  update() {
+    this.x += this.speedX;
+    this.y += this.speedY;
+
+    // Mouse interaction
+    if (mouse.x !== null && mouse.y !== null) {
+      const dx = this.x - mouse.x;
+      const dy = this.y - mouse.y;
+
+      const distance = Math.sqrt(dx * dx + dy * dy);
+
+      if (distance < 120 && distance > 0) {
+        this.x += (dx / distance) * 0.8;
+        this.y += (dy / distance) * 0.8;
+      }
+    }
+
+    // Screen boundaries
+    if (
+      this.x < -10 ||
+      this.x > width + 10 ||
+      this.y < -10 ||
+      this.y > height + 10
+    ) {
+      this.reset();
+
+      if (Math.random() > 0.5) {
+        this.x = Math.random() * width;
+        this.y = Math.random() * height;
+      }
+    }
+  }
+
+  draw() {
+    ctx.beginPath();
+
+    ctx.shadowBlur = this.glow;
+    ctx.shadowColor = `rgba(${this.color}, ${this.opacity})`;
+
+    ctx.fillStyle = `rgba(${this.color}, ${this.opacity})`;
+
+    ctx.arc(
+      this.x,
+      this.y,
+      this.size,
+      0,
+      Math.PI * 2
+    );
+
+    ctx.fill();
+
+    ctx.shadowBlur = 0;
+  }
+}
+
+// Create Particles
+function createParticles() {
+  particles = [];
+
+  const total = Math.min(
+    250,
+    Math.floor((width * height) / 10000)
+  );
+
+  for (let i = 0; i < total; i++) {
+    particles.push(new Particle());
+  }
+}
+
+// Mouse Movement
+window.addEventListener("mousemove", (e) => {
+  mouse.x = e.clientX;
+  mouse.y = e.clientY;
+});
+
+window.addEventListener("touchmove", (e) => {
+  if (e.touches.length > 0) {
+    mouse.x = e.touches[0].clientX;
+    mouse.y = e.touches[0].clientY;
+  }
+}, { passive: true });
+
+window.addEventListener("mouseout", (e) => {
+  if (!e.relatedTarget) {
+    mouse.x = null;
+    mouse.y = null;
+  }
+});
+
+// Animation
+function animate() {
+  ctx.clearRect(0, 0, width, height);
+
+  particles.forEach((particle) => {
+    particle.update();
+    particle.draw();
+  });
+
+  requestAnimationFrame(animate);
+}
+
+// Start
+resizeCanvas();
+
+window.addEventListener("resize", resizeCanvas);
+
+animate();
+</script>
+
+<!-- EmailJS Library -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+    // =====================================
+    // EMAILJS CONFIGURATION - FINAL
+    // =====================================
+
+    emailjs.init("AoVlKrTZTy5AnzH0t");
+
+    const contactForm = document.getElementById("form");
+    const sendBtn = document.getElementById("sendBtn");
+    const formStatus = document.getElementById("formStatus");
+
+    contactForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        sendBtn.disabled = true;
+        sendBtn.textContent = "Sending...";
+        formStatus.textContent = "Sending your message...";
+        formStatus.style.color = "#ff9a52";
+
+        // Form එකෙන් values අරගන්න
+        const formData = new FormData(contactForm);
+        const name = formData.get("name");
+        const email = formData.get("email");
+        const message = formData.get("message");
+
+        try {
+            // Service ID / Template ID / Params - ඔක්කොම හරියටම
+            await emailjs.send(
+                "service_dzx9z6f",
+                "template_0juvihd",
+                {
+                    name: name,
+                    from_name: name,
+                    email: email,
+                    from_email: email,
+                    reply_to: email,
+                    message: message,
+                    to_name: "Chanithu Liyanage"
+                }
+            );
+
+            formStatus.textContent = "✓ Your message has been sent successfully!";
+            formStatus.style.color = "#22c55e";
+            contactForm.reset();
+            if (typeof say === "function") say("Message sent successfully!");
+
+        } catch (error) {
+            console.error("EmailJS Error:", error);
+            // Error එක හරියටම පෙන්නනවා
+            formStatus.textContent = "✕ Failed: " + (error.text || "Please try again.");
+            formStatus.style.color = "#ef4444";
+            if (typeof say === "function") say("Message sending failed!");
+        } finally {
+            sendBtn.disabled = false;
+            sendBtn.textContent = "Send message";
+        }
+    });
+</script>
+<!-- ================= LIANA WIDGET ONLY - PASTE BEFORE </body> ================= -->
+<style>
+#liana-widget{--cw:clamp(86px,9vw,124px);font:500 15px/1.5 'Archivo',system-ui,sans-serif;color:#f2ede4}
+#liana-widget *{box-sizing:border-box;margin:0;padding:0}
+.ch-actor{position:fixed;left:0;top:0;width:var(--cw);z-index:9999;transform:translate(-300px,-300px);transition:transform 1.25s cubic-bezier(.22,1,.36,1);will-change:transform}
+.ch-btn{display:block;width:100%;border:0;background:none;cursor:pointer;position:relative}
+.ch-aura{position:absolute;inset:-18%;border-radius:50%;background:radial-gradient(circle,rgba(255,140,40,.45),transparent 65%);animation:chPulse 3s ease-in-out infinite;pointer-events:none}
+.ch-svg{position:relative;display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 0 10px rgba(255,140,40,.7));animation:chBob 4s ease-in-out infinite}
+.ch-svg .ln{stroke:#8a3a0c;stroke-width:7;stroke-linecap:round;fill:none}
+.ch-svg .gl{fill:#fff4e0;stroke:#8a3a0c;stroke-width:3}
+.ch-arm{transition:transform .7s cubic-bezier(.3,1.3,.5,1);transform:rotate(var(--ar,0deg))}
+#chArmL,#chArmL .ch-in{transform-origin:26px 98px}
+#chArmR,#chArmR .ch-in{transform-origin:134px 98px}
+.ch-eyes{transform-origin:80px 72px;animation:chBlink 5s infinite}
+.ch-p{transform:translate(var(--lx,0px),var(--ly,0px));transition:transform .25s}
+.ch-face{transform-origin:80px 80px}
+.ch-mouth{transform-origin:80px 98px}
+.ch-min{transform-origin:80px 80px;animation:chSpin 20s linear infinite}
+.ch-hr{transform-origin:80px 80px;animation:chSpin 240s linear infinite}
+.ch-wave #chArmR .ch-in{animation:chWave .7s ease-in-out 4}
+.ch-talk .ch-mouth{animation:chMouth .28s ease-in-out infinite alternate}
+.ch-talk .ch-face{animation:chTilt 1.6s ease-in-out infinite alternate}
+.ch-talk .ch-in{animation:chGest .9s ease-in-out infinite alternate}
+.ch-talk #chArmR .ch-in{animation-delay:-.45s}
+.ch-actor .pt .ch-in{animation:none!important}
+.ch-still *{animation-play-state:paused!important}
+@keyframes chBob{50%{transform:translateY(-6px) rotate(1.5deg)}}
+@keyframes chPulse{50%{opacity:.45;transform:scale(1.08)}}
+@keyframes chBlink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+@keyframes chSpin{to{transform:rotate(360deg)}}
+@keyframes chWave{0%,100%{transform:rotate(-140deg)}50%{transform:rotate(-170deg)}}
+@keyframes chMouth{from{transform:scaleY(.6)}to{transform:scaleY(1.5)}}
+@keyframes chTilt{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@keyframes chGest{from{transform:rotate(-10deg)}to{transform:rotate(14deg)}}
+.ch-bub,.ch-menu{position:absolute;bottom:calc(100% + 10px);right:0;width:min(300px,calc(100vw - 28px));display:none;background:rgba(18,12,8,.95);border:1px solid rgba(255,154,82,.5);border-radius:18px;padding:14px 16px;box-shadow:0 20px 50px -10px #000,0 0 26px rgba(255,106,31,.25);backdrop-filter:blur(14px)}
+.ch-bub.show,.ch-menu.show{display:block;animation:chPop .3s cubic-bezier(.22,1,.36,1)}
+@keyframes chPop{from{transform:translateY(8px) scale(.94);opacity:0}to{transform:none;opacity:1}}
+.ch-bub.below,.ch-menu.below{bottom:auto;top:calc(100% + 10px)}
+.ch-bub.lft,.ch-menu.lft{right:auto;left:0}
+.ch-bub p{min-height:3em;margin-bottom:10px;font-size:.95rem;line-height:1.6;letter-spacing:.15px;word-wrap:break-word;overflow-wrap:anywhere;color:#f2ede4}
+.ch-row{display:flex;gap:6px;flex-wrap:wrap}
+.ch-pill{font:700 .78rem inherit;color:#f2ede4;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 12px;cursor:pointer}
+.ch-pill:hover{background:rgba(255,106,31,.35)}
+.ch-opt{display:block;width:100%;text-align:left;font:700 .92rem inherit;color:#1a0a02;background:linear-gradient(135deg,#ffb86c,#f97316);border:0;border-radius:12px;padding:11px 14px;margin:4px 0;cursor:pointer}
+.ch-opt+.ch-opt{background:rgba(255,255,255,.1);color:#f2ede4;border:1px solid rgba(255,154,82,.4)}
+.ch-opt:hover{filter:brightness(1.12)}
+.ch-chat{position:fixed;right:16px;bottom:210px;z-index:9998;width:min(380px,calc(100vw - 24px));height:min(480px,62vh);display:none;flex-direction:column;background:linear-gradient(180deg,#1a120c 0%,#120c08 100%);border:1px solid rgba(255,154,82,.55);border-radius:24px;box-shadow:0 30px 70px -12px rgba(0,0,0,.85),0 0 40px rgba(255,106,31,.22);backdrop-filter:blur(18px);overflow:hidden}
+.ch-chat.show{display:flex;animation:chPop .35s cubic-bezier(.22,1,.36,1)}
+.ch-hd{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid rgba(255,154,82,.18);background:linear-gradient(135deg,#ffb86c,#f97316,#ea580c);color:#fff;font-weight:800;letter-spacing:.2px}
+.ch-hd .ch-pill{background:rgba(0,0,0,.22);border:0;color:#fff}
+.ch-msgs{flex:1;overflow-y:auto;overflow-x:hidden;padding:16px 14px;display:flex;flex-direction:column;gap:10px;scrollbar-width:thin;scrollbar-color:#ff9a52 transparent}
+.ch-msgs::-webkit-scrollbar{width:5px}.ch-msgs::-webkit-scrollbar-thumb{background:#ff9a52;border-radius:99px}
+.ch-m{max-width:88%;min-width:0;padding:11px 14px;border-radius:18px;font-size:.94rem;line-height:1.6;letter-spacing:.15px;word-wrap:break-word;overflow-wrap:anywhere;white-space:pre-wrap;word-break:break-word;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.ch-m.b{background:#241a12;border:1px solid rgba(255,154,82,.28);color:#f2ede4;align-self:flex-start;border-bottom-left-radius:6px}
+.ch-m.u{background:linear-gradient(135deg,#ffb86c,#ff7a1f,#ea580c);color:#1a0a02;align-self:flex-end;border-bottom-right-radius:6px;font-weight:600}
+.ch-m.n{align-self:center;font-size:.82rem;color:#ffc48a;background:rgba(255,154,82,.12);border-radius:999px;padding:6px 12px}
+.ch-in-row{display:flex;gap:8px;padding:12px;border-top:1px solid rgba(255,154,82,.18);background:rgba(0,0,0,.25);align-items:center}
+.ch-in-row input{flex:1;min-width:0;background:#0f0a07;border:1px solid rgba(255,154,82,.35);border-radius:999px;color:#fff;font:inherit;font-size:.94rem;padding:11px 16px;line-height:1.4}
+.ch-in-row input::placeholder{color:#a59f94}
+.ch-in-row input:focus{outline:0;border-color:#ff9a52;box-shadow:0 0 0 3px rgba(255,154,82,.22)}
+.ch-ic{width:42px;height:42px;flex:none;border-radius:50%;border:0;cursor:pointer;font-size:1.05rem;background:linear-gradient(135deg,#ffb86c,#f97316);color:#1a0a02;box-shadow:0 6px 16px rgba(255,106,31,.35);transition:transform .15s}
+.ch-ic:active{transform:scale(.92)}
+.ch-ic.on{animation:chPulse 1s infinite;background:#ef4444;color:#fff}
+@media(prefers-reduced-motion:reduce){#liana-widget *{animation:none!important;transition-duration:.01s!important}}
+
+/* ===== V4 FIX - NO CLIPPING, CLOCK UNTOUCHED ===== */
+#liana-widget{position:static}
+.ch-actor{overflow:visible}
+.ch-bub,.ch-menu{left:auto!important;right:0!important;overflow:visible!important;box-sizing:border-box}
+.ch-menu{padding:14px!important}
+.ch-opt{box-sizing:border-box!important;overflow:visible!important;white-space:normal!important}
+.ch-chat{right:12px!important;left:auto!important;width:min(360px,calc(100vw - 32px))!important;box-sizing:border-box;overflow:hidden}
+.ch-hd{box-sizing:border-box!important;border-radius:22px 22px 0 0!important;padding-left:16px!important;padding-right:12px!important;overflow:hidden}
+.ch-hd-title{overflow:visible!important;text-overflow:clip!important}
+.ch-msgs{box-sizing:border-box!important;padding:16px 14px!important}
+.ch-m{box-sizing:border-box!important;max-width:90%!important}
+.ch-in-row{box-sizing:border-box!important}
+.ch-in-row input{box-sizing:border-box!important}
+
+/* ===== LIANA MODERN BUBBLE / MENU / CHAT - V7 ===== */
+.ch-bub{width:min(330px,calc(100vw - 48px))!important;padding:0!important;overflow:hidden!important;border-radius:22px!important;background:#18100b!important;border:1px solid rgba(255,154,82,.6)!important;box-shadow:0 24px 60px -12px rgba(0,0,0,.85),0 0 32px rgba(255,106,31,.28)!important;display:none;flex-direction:column}
+.ch-bub.show{display:flex!important}
+.ch-bub-hd{display:flex;align-items:center;gap:8px;padding:12px 16px;background:linear-gradient(135deg,#ffb86c,#f97316,#ea580c);color:#fff;font-weight:800;font-size:.9rem;letter-spacing:.2px;flex:none}
+.ch-bub-dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px rgba(255,255,255,.25);flex:none}
+.ch-bub p{padding:14px 16px 10px!important;margin:0!important;max-height:220px;overflow-y:auto;overflow-x:hidden;font-size:.95rem!important;line-height:1.7!important;word-wrap:break-word;overflow-wrap:anywhere;white-space:pre-wrap}
+.ch-bub .ch-row{padding:0 14px 14px!important}
+.ch-menu{width:min(320px,calc(100vw - 48px))!important;padding:14px!important;border-radius:22px!important;background:#18100b!important;border:1px solid rgba(255,154,82,.6)!important;box-shadow:0 24px 60px -12px rgba(0,0,0,.85),0 0 32px rgba(255,106,31,.28)!important}
+.ch-opt{border-radius:16px!important;padding:14px 16px!important;margin:0 0 10px!important;box-shadow:0 8px 20px rgba(0,0,0,.3)!important;transition:transform .18s,filter .18s}
+.ch-opt:last-child{margin-bottom:0!important}
+.ch-opt:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.ch-chat{border-radius:26px!important}
+.ch-hd{border-radius:24px 24px 0 0!important}
+.ch-m{line-height:1.65!important}
+
+.ch-links a,.ch-m .ch-links a{display:inline-block!important;padding:7px 12px!important;border-radius:999px!important;background:linear-gradient(135deg,#ffb86c,#f97316,#ea580c)!important;color:#fff!important;font-weight:800!important;font-size:.82rem!important;text-decoration:none!important;box-shadow:0 8px 18px -6px rgba(249,115,22,.7)!important}
+.ch-m .ch-links{display:flex!important;gap:8px!important;margin-top:8px!important;padding:0!important}
+
+/* Tour bubble icon buttons */
+.ch-icon-row{display:flex!important;gap:8px!important;justify-content:flex-start!important}
+.ch-icobtn{width:38px!important;height:38px!important;padding:0!important;display:grid!important;place-items:center!important;font-size:1rem!important;border-radius:50%!important;background:rgba(255,255,255,.09)!important;border:1px solid rgba(255,154,82,.45)!important;transition:transform .18s,background .18s,box-shadow .18s!important}
+.ch-icobtn:hover{transform:translateY(-2px)!important;background:rgba(255,106,31,.4)!important;box-shadow:0 8px 18px -6px rgba(255,106,31,.6)!important}
+/* Chat typing dots */
+.ch-typing{display:inline-flex!important;gap:4px!important;align-items:center!important;padding:4px 2px!important}
+.ch-typing i{width:7px!important;height:7px!important;border-radius:50%!important;background:#ffc48a!important;display:block!important;animation:chDot 1s ease-in-out infinite!important}
+.ch-typing i:nth-child(2){animation-delay:.15s}.ch-typing i:nth-child(3){animation-delay:.3s}
+@keyframes chDot{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-5px);opacity:1}}
+</style>
+
+<div id="liana-widget">
+  <div class="ch-actor" id="chActor">
+    <div class="ch-bub" id="chBub" role="status" aria-live="polite"><div class="ch-bub-hd"><span class="ch-bub-dot"></span>Liana</div><p id="chTxt"></p><div class="ch-links" id="chLinks" style="display:none;padding:0 14px 12px;gap:8px"><a href="https://www.linkedin.com/in/chanithu-liyanage/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/chanithuwathmira-glitch/" target="_blank" rel="noopener">GitHub ↗</a></div><div class="ch-row ch-icon-row"><button class="ch-pill ch-icobtn" id="chPause" title="Pause" aria-label="Pause tour">⏸</button><button class="ch-pill ch-icobtn" id="chVoiceT" title="Voice: on" aria-label="Toggle voice">🔊</button><button class="ch-pill ch-icobtn" id="chExit" title="Exit tour" aria-label="Exit tour">✕</button></div></div>
+    <div class="ch-menu" id="chMenu" role="menu"><button class="ch-opt" id="chOptTour">Intro Tour (About Me &amp; Portfolio)</button><button class="ch-opt" id="chOptAsk">Ask Liana (Chat &amp; Voice)</button></div>
+    <button class="ch-btn" id="chBtn" aria-label="Liana, the portfolio guide. Open menu"><span class="ch-aura"></span>
+      <svg class="ch-svg" id="chSvg" viewBox="0 0 160 220" aria-hidden="true"><defs><radialGradient id="chF" cx=".4" cy=".3" r=".9"><stop offset="0" stop-color="#ffe0ab"/><stop offset=".6" stop-color="#ff9a3c"/><stop offset="1" stop-color="#e2620f"/></radialGradient></defs>
+      <path class="ln" d="M64 132v36M96 132v36"/><ellipse class="gl" cx="58" cy="174" rx="14" ry="7"/><ellipse class="gl" cx="102" cy="174" rx="14" ry="7"/>
+      <g class="ch-arm" id="chArmL"><g class="ch-in"><path class="ln" d="M26 98v40"/><circle class="gl" cx="26" cy="142" r="8"/></g></g>
+      <g class="ch-arm" id="chArmR"><g class="ch-in"><path class="ln" d="M134 98v40"/><circle class="gl" cx="134" cy="142" r="8"/></g></g>
+      <rect x="70" y="8" width="20" height="12" rx="4" fill="#8a3a0c"/>
+      <g class="ch-face"><circle cx="80" cy="80" r="58" fill="url(#chF)" stroke="#8a3a0c" stroke-width="5"/><circle cx="80" cy="80" r="50" fill="none" stroke="#8a3a0c" stroke-width="4" stroke-dasharray="2.2 24.8" opacity=".6"/><line class="ch-hr" x1="80" y1="80" x2="80" y2="52" stroke="#8a3a0c" stroke-width="4" stroke-linecap="round" opacity=".35"/><line class="ch-min" x1="80" y1="80" x2="80" y2="38" stroke="#8a3a0c" stroke-width="3" stroke-linecap="round" opacity=".35"/>
+      <g class="ch-eyes"><ellipse cx="62" cy="72" rx="10" ry="12" fill="#fff" stroke="#5a2206" stroke-width="2.5"/><ellipse cx="98" cy="72" rx="10" ry="12" fill="#fff" stroke="#5a2206" stroke-width="2.5"/><circle class="ch-p" cx="62" cy="74" r="5" fill="#2b1004"/><circle class="ch-p" cx="98" cy="74" r="5" fill="#2b1004"/></g>
+      <path d="M52 55q10-7 20-1M88 54q10-6 20 1" stroke="#5a2206" stroke-width="3.5" stroke-linecap="round" fill="none"/><circle cx="48" cy="92" r="6" fill="#ff5a1f" opacity=".35"/><circle cx="112" cy="92" r="6" fill="#ff5a1f" opacity=".35"/><path class="ch-mouth" d="M64 98q16 14 32 0" stroke="#5a2206" stroke-width="4" stroke-linecap="round" fill="none"/></g></svg>
+    </button>
+  </div>
+  <section class="ch-chat" id="chChat" aria-label="Ask Liana" style="min-height:0;padding:0"><div class="ch-hd"><span>Ask Liana</span><span class="ch-row"><button class="ch-pill" id="chVoiceC">Voice: on</button><button class="ch-pill" id="chClose">✕</button></span></div><div class="ch-msgs" id="chMsgs"></div><div class="ch-in-row"><button class="ch-ic" id="chMic" aria-label="Speak your question">🎤</button><input id="chInput" type="text" placeholder="Ask about education, skills…" autocomplete="off"><button class="ch-ic" id="chSend" aria-label="Send">➤</button></div></section>
+</div>
+
+<script>
+(()=>{const $=s=>document.querySelector(s),sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const actor=$('#chActor'),bub=$('#chBub'),txt=$('#chTxt'),menu=$('#chMenu'),chat=$('#chChat'),msgs=$('#chMsgs'),inp=$('#chInput'),svg=$('#chSvg'),mic=$('#chMic');
+const synth='speechSynthesis' in window?window.speechSynthesis:null;const S={tour:false,paused:false,voice:true,token:0,step:0,pos:{x:0,y:0}};
+const KB=[
+{k:['hello','hi ','hey','who are you','liana'],a:"Hi! I'm Liana, the clock guide of this portfolio. Ask me about Chanithu's education, skills, leadership or contact details."},
+{k:['name','who is','about','summary','tell me'],a:"Chanithu Liyanage (full name Dehiwala Liyanage Don Chanithu Wathmira) is a Management degree candidate selected for the University of Ruhuna, Sri Lanka, focused on business, management, finance and administration."},
+{k:['university','ruhuna','degree','management','campus','study'],a:"Chanithu has been selected for a Management degree at the University of Ruhuna, Sri Lanka, with a focus on Business, Management, Finance and Administration."},
+{k:['advanced','a/l','al ','a level','loyola','commerce stream','2025'],a:"G.C.E. Advanced Level 2025, Commerce stream at Loyola College, Bopitiya: Accounting A, Business Studies A, Economics B."},
+{k:['ordinary','o/l','ol ','o level','nayakakanda','archbishops','2022'],a:"G.C.E. Ordinary Level 2022/2023 at Nayakakanda Archbishops College: 7 A passes (Mathematics, Science, Commerce, Sinhala, History, Health Science, Religion), English B and Art C."},
+{k:['education','result','grade','school','academic'],a:"A/L 2025 (Loyola College, Commerce): Accounting A, Business Studies A, Economics B.\nO/L 2022/2023 (Nayakakanda Archbishops College): 7 A's, English B, Art C."},
+{k:['leader','prefect','debate','scout','cricket','media','activit','club','team'],a:"Leadership: Senior Prefect at Archbishops College (2022–2023), Junior Prefect (2021), Primary Prefect (2015–2016). Also a member of the Debate Team and Media Unit at Loyola College, the Under-19 Cricket Team and the Scout Troop."},
+{k:['skill','strength','good at','language','sinhala','english','communicat','time management'],a:"Strengths: customer service, communication, teamwork, time management and attention to detail. Fluent in Sinhala, with working and improving English. On the tech side: HTML, CSS, JavaScript, UI/UX and Git/GitHub."},
+{k:['project','portfolio','website','work','github'],a:"Projects: the Digital CV website (chanithuwathmira-glitch.github.io), this personal portfolio, and a new build coming soon."},
+{k:['where','location','live','hendala','wattala','sri lanka'],a:"Chanithu is based in Hendala, Wattala, Sri Lanka."},
+{k:['contact','email','phone','whatsapp','number','reach','hire','call'],a:"You can reach Chanithu by email at chanithuwathmira@gmail.com, or connect on LinkedIn and GitHub using the links below."}];
+function localAnswer(q){q=' '+q.toLowerCase()+' ';let best=null,sc=0;for(const e of KB){const s=e.k.filter(w=>q.includes(w)).length;if(s>sc){sc=s;best=e}}return best?best.a:"I only know what's on this portfolio, so I can't answer that one. Try asking about education, skills, leadership, projects or contact details."}
+async function askLianaAI(q){return localAnswer(q)} window.askLianaAI=askLianaAI;
+const STEPS=[
+{sel:'#home h1',t:"Hi, I'm Liana! Welcome to the portfolio of Chanithu Liyanage, a Commerce graduate heading to the University of Ruhuna to study Management."},
+{sel:'#about h2',t:"This is the summary. Chanithu is building a career across digital, business and technology, guided by three words: learn, grow, achieve."},
+{sel:'#education h2',t:"Education. Seven A passes at the 2022/2023 Ordinary Level, then Accounting A, Business Studies A and Economics B at the 2025 Advanced Level."},
+{sel:'#leadership h2',t:"Leadership. Senior Prefect, scout, Under-19 cricketer, plus the media unit and the debate team at Loyola College."},
+{sel:'#skills h2',t:"Skills. Communication, teamwork, time management and attention to detail, alongside web development and design."},
+{sel:'#projects h2',t:"Projects. The Digital CV website and this portfolio, with another build on the way."},
+{sel:'#contact h2',t:"And this is how to reach Chanithu: you can email him or connect on LinkedIn and GitHub using the links below. Thanks for visiting!"}];
+let voice=null;function pickVoice(){if(!synth)return null;const vs=synth.getVoices();if(!vs.length)return null;
+ const exact=vs.find(v=>v.name==='Google US English');if(exact)return exact;
+ const zira=vs.find(v=>/zira/i.test(v.name));if(zira)return zira;
+ const usFemale=vs.find(v=>/en-US/i.test(v.lang)&&/female|zira|aria|jenny|samantha|sonia|libby/i.test(v.name));if(usFemale)return usFemale;
+ const us=vs.find(v=>/^en-US/i.test(v.lang));if(us)return us;
+ const en=vs.find(v=>/^en/i.test(v.lang));return en||vs[0]}
+if(synth){synth.onvoiceschanged=()=>voice=pickVoice();voice=pickVoice()}
+function speak(text){return new Promise(res=>{if(!S.voice||!synth)return res();try{synth.cancel();
+  // Pronunciation fix: display stays "Chanithu Liyanage", but voice says it phonetically
+  let spoken=text.replace(/Chanithu Liyanage/g,'Chanithu Liyana-gay').replace(/Liyanage/g,'Liyana-gay').replace(/Chanithu/g,'Chanithu');
+  const u=new SpeechSynthesisUtterance(spoken);if(voice){u.voice=voice;u.lang=voice.lang}else u.lang='en-US';u.rate=0.95;u.pitch=1.1;const fin=()=>{clearTimeout(to);res()};const to=setTimeout(fin,spoken.length*130+6000);u.onend=u.onerror=fin;synth.speak(u)}catch(e){res()}})}
+function stopSpeech(){try{synth&&synth.cancel()}catch(e){}}
+function setVoice(on){S.voice=on;const l='Voice: '+(on?'on':'off');var vt=$('#chVoiceT');if(vt){vt.textContent=on?'🔊':'🔇';vt.title=l;vt.setAttribute('aria-label',l)}var vc=$('#chVoiceC');if(vc)vc.textContent=l;if(!on)stopSpeech()}
+function place(x,y,ms){actor.style.transitionDuration=ms+'ms';actor.style.transform=`translate(${x}px,${y}px)`;S.pos={x,y};const cls=(el)=>{el.classList.toggle('below',y<260);el.classList.toggle('lft',x<innerWidth/2)};cls(bub);cls(menu)}
+function dock(ms=900){const W=actor.offsetWidth,H=actor.offsetHeight;place(innerWidth-W-16,innerHeight-H-16,ms);chat.style.bottom=(H+30)+'px';aim(null)}
+function textRect(el){const r=document.createRange();r.selectNodeContents(el);return r.getBoundingClientRect()}
+function aim(el){const L=$('#chArmL'),R=$('#chArmR');[L,R].forEach(a=>{a.style.setProperty('--ar','0deg');a.classList.remove('pt')});svg.style.setProperty('--lx','0px');svg.style.setProperty('--ly','0px');if(!el)return;const b=actor.getBoundingClientRect(),t=textRect(el),sc=b.width/160,tx=t.left+Math.min(t.width,200)/2,ty=t.top+t.height/2;const left=tx<b.left+b.width/2,arm=left?L:R,sx=b.left+(left?26:134)*sc,sy=b.top+98*sc;const deg=Math.atan2(-(tx-sx),ty-sy)*180/Math.PI;arm.style.setProperty('--ar',deg+'deg');arm.classList.add('pt');const dx=tx-(b.left+b.width/2),dy=ty-(b.top+b.height/2),d=Math.hypot(dx,dy)||1;svg.style.setProperty('--lx',(dx/d*4)+'px');svg.style.setProperty('--ly',(dy/d*4)+'px')}
+addEventListener('mousemove',e=>{if(S.tour)return;const b=actor.getBoundingClientRect(),dx=e.clientX-(b.left+b.width/2),dy=e.clientY-(b.top+b.height/2),d=Math.hypot(dx,dy)||1;svg.style.setProperty('--lx',(dx/d*4)+'px');svg.style.setProperty('--ly',(dy/d*4)+'px')},{passive:true});
+function talk(on){actor.classList.toggle('ch-talk',on)}
+const pw=async(ms,t)=>{while(ms>0&&t===S.token){if(S.paused){await sleep(120);continue}await sleep(60);ms-=60}};
+async function settle(t){let last=-1,n=0,k=0;while(t===S.token&&k++<50){await sleep(80);if(scrollY===last){if(++n>=3)return}else{n=0;last=scrollY}}}
+async function moveTo(el,ms=1300){if(innerWidth<720){dock(ms)}else{const t=textRect(el),W=actor.offsetWidth,H=actor.offsetHeight;const x=Math.min(t.right+30,innerWidth-W-16),y=Math.min(Math.max(t.top+t.height/2-H*.4,70),innerHeight-H-16);place(x,y,ms)}await sleep(ms+80);aim(el)}
+async function runTour(){stopAll();S.tour=true;S.paused=false;const t=++S.token;showTourUI(true);var _lk0=document.getElementById('chLinks');if(_lk0)_lk0.style.display='none';for(let i=0;i<STEPS.length&&t===S.token;i++){S.step=i;const st=STEPS[i],el=$(st.sel);if(!el)continue;aim(null);scrollTo({top:scrollY+el.getBoundingClientRect().top-innerHeight*.3,behavior:'smooth'});await settle(t);if(t!==S.token)return;await moveTo(el);if(t!==S.token)return;talk(true);await Promise.all([typeText(st.t,t),speak(st.t)]);var _lk=document.getElementById('chLinks');if(_lk)_lk.style.display=(S.step===STEPS.length-1?'flex':'none');talk(false);await pw(900,t)}if(t===S.token){txt.textContent="That's the tour! Click me any time to chat or ask a question.";talk(false);await pw(3500,t);if(t===S.token)exitTour()}}
+async function typeText(text,t){txt.textContent='';const ms=S.voice?55:26;for(let i=1;i<=text.length;i++){if(t!==S.token)return;while(S.paused&&t===S.token)await sleep(100);txt.textContent=text.slice(0,i);await sleep(ms)}}
+function showTourUI(on){bub.classList.toggle('show',on);if(on)closeMenu()}
+function pauseTour(){if(!S.tour||S.paused)return;S.paused=true;actor.classList.add('ch-still');talk(false);try{synth&&synth.pause()}catch(e){}const m=new DOMMatrix(getComputedStyle(actor).transform);place(m.m41,m.m42,0);scrollTo({top:scrollY,behavior:'instant'});$('#chPause').textContent='▶';$('#chPause').title='Resume';$('#chPause').setAttribute('aria-label','Resume tour')}
+function resumeTour(){if(!S.tour||!S.paused)return;S.paused=false;actor.classList.remove('ch-still');closeMenu();try{synth&&synth.resume()}catch(e){}$('#chPause').textContent='⏸';$('#chPause').title='Pause';$('#chPause').setAttribute('aria-label','Pause tour');const el=$(STEPS[S.step].sel);if(el)moveTo(el,500)}
+function exitTour(){S.token++;S.tour=false;S.paused=false;stopSpeech();talk(false);actor.classList.remove('ch-still');showTourUI(false);var _lk2=document.getElementById('chLinks');if(_lk2)_lk2.style.display='none';$('#chPause').textContent='⏸';$('#chPause').title='Pause';dock()}
+function stopAll(){if(S.tour)exitTour();S.token++;stopSpeech();talk(false)}
+const openMenu=()=>{bub.classList.remove('show');menu.classList.add('show')};
+function closeMenu(){menu.classList.remove('show');if(S.tour)bub.classList.add('show')}
+let chClickTimer=null;
+$('#chBtn').onclick=e=>{e.stopPropagation();
+ if(chClickTimer){clearTimeout(chClickTimer);chClickTimer=null;return} // second click = dblclick handler will run
+ chClickTimer=setTimeout(()=>{chClickTimer=null;
+  if(S.tour){ if(S.paused) resumeTour(); else pauseTour(); return; }
+  menu.classList.contains('show')?closeMenu():(bub.classList.remove('show'),menu.classList.add('show'));
+ },260)};
+$('#chBtn').ondblclick=e=>{e.stopPropagation();if(chClickTimer){clearTimeout(chClickTimer);chClickTimer=null} stopAll();dock();closeMenu();};
+$('#chOptTour').onclick=()=>{closeChat();menu.classList.remove('show');runTour()};
+$('#chOptAsk').onclick=()=>{menu.classList.remove('show');stopAll();dock();openChat()};
+$('#chPause').onclick=()=>S.paused?resumeTour():pauseTour();
+$('#chExit').onclick=exitTour;
+$('#chVoiceT').onclick=$('#chVoiceC').onclick=()=>setVoice(!S.voice);
+function openChat(){chat.classList.add('show');if(!msgs.children.length)add('b',"Hi, I'm Liana! Ask me about Chanithu's education, skills, leadership or projects. Type below or tap the mic.");inp.focus()}
+function closeChat(){chat.classList.remove('show');stopSpeech();talk(false);try{rec&&rec.abort()}catch(e){}}
+$('#chClose').onclick=closeChat;
+function add(c,t){const d=document.createElement('div');d.className='ch-m '+c;d.textContent=t;if(/linkedin|github/i.test(t)){const l=document.createElement('div');l.className='ch-links';l.innerHTML='<a href="https://www.linkedin.com/in/chanithu-liyanage/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/chanithuwathmira-glitch/" target="_blank" rel="noopener">GitHub ↗</a>';d.appendChild(l);}msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
+async function send(){const q=inp.value.trim();if(!q)return;inp.value='';add('u',q);const w=add('b','');w.innerHTML='<span class="ch-typing"><i></i><i></i><i></i></span>';let a;try{a=await askLianaAI(q)}catch(e){a="Sorry, I couldn't answer that right now. Please try again."}await sleep(1900);w.textContent=a;if(/linkedin|github/i.test(a)){const l=document.createElement('div');l.className='ch-links';l.innerHTML='<a href="https://www.linkedin.com/in/chanithu-liyanage/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/chanithuwathmira-glitch/" target="_blank" rel="noopener">GitHub ↗</a>';w.appendChild(l);}msgs.scrollTop=msgs.scrollHeight;talk(true);await speak(a);talk(false)}
+inp.onkeydown=e=>{if(e.key==='Enter')send()};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,listening=false;
+const ERR={'not-allowed':'Microphone access is blocked. Allow it in the browser address bar, or type your question.','service-not-allowed':'Microphone access is blocked. Allow it in your browser settings, or type your question.','no-speech':"I didn't hear anything. Tap the mic and try again.",'audio-capture':'No microphone was found.','network':'Voice recognition needs an internet connection.'};
+mic.onclick=()=>{if(!SR)return add('n','Voice input is not supported in this browser (try Chrome or Edge). Please type instead.');if(listening){rec.stop();return}stopSpeech();talk(false);try{rec=new SR();rec.lang='en-US';rec.interimResults=true;rec.maxAlternatives=1;rec.onstart=()=>{listening=true;mic.classList.add('on')};rec.onresult=e=>{inp.value=[...e.results].map(r=>r[0].transcript).join('');if(e.results[e.results.length-1].isFinal)send()};rec.onerror=e=>add('n',ERR[e.error]||'Voice input failed ('+e.error+'). Please type instead.');rec.onend=()=>{listening=false;mic.classList.remove('on')};rec.start()}catch(e){add('n','Could not start the microphone. Please type instead.')}};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(menu.classList.contains('show'))closeMenu();else if(chat.classList.contains('show'))closeChat()}});
+document.addEventListener('click',e=>{if(!e.target.closest('#liana-widget'))closeMenu()});
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(S.tour){const el=$(STEPS[S.step].sel);el?moveTo(el,300):dock(0)}else dock(0)},150)});
+addEventListener('pagehide',stopSpeech);
+if(!SR)mic.title='Voice input not supported in this browser';
+actor.style.transitionDuration='0ms';dock(0);
+requestAnimationFrame(()=>requestAnimationFrame(()=>{dock(900);setTimeout(()=>{if(!S.tour){actor.classList.add('ch-wave');setTimeout(()=>actor.classList.remove('ch-wave'),3000)}},1200)}));
+})();
+</script>
+<!-- ================= END LIANA WIDGET ================= -->
+<!-- ===== FINAL MOBILE PATCH - PASTE BEFORE </body> (after Liana widget) ===== -->
+<style>
+/* ---------- GLOBAL: never allow horizontal scroll on phone ---------- */
+html,body{overflow-x:hidden!important;max-width:100vw!important}
+img,svg,video,canvas{max-width:100%}
+
+/* ---------- NAV: hamburger already exists - make it bulletproof on phone ---------- */
+@media(max-width:900px){
+  nav{padding:0 10px!important;top:8px!important}
+  .pill{padding:8px 10px 8px 16px!important}
+  .logo{font-size:1.05rem!important}
+  .logo-web{font-size:.65em!important;padding:3px 5px!important}
+  .burger{display:block!important;flex:none!important;padding:9px 14px!important;font-size:.8rem!important;z-index:5}
+  .links{display:none!important}
+  .links.open{display:flex!important;position:absolute!important;top:62px!important;left:10px!important;right:10px!important;flex-direction:column!important;align-items:stretch!important;padding:10px!important;border-radius:20px!important;background:rgba(14,12,10,.97)!important;box-shadow:0 24px 60px -12px rgba(0,0,0,.85)!important;z-index:90}
+  .links.open a{padding:13px 14px!important;font-size:.95rem!important;text-align:left!important}
+  .links.open a.cta{margin:8px 0 0!important;text-align:center!important}
+}
+
+/* ---------- HERO on phone: no overflow, chips inside frame ---------- */
+@media(max-width:900px){
+  .hero{padding:110px 0 50px!important}
+  .hero .wrap{gap:28px!important}
+  .hero h1{font-size:clamp(3.1rem,15vw,4.2rem)!important;line-height:.92!important;word-break:keep-all}
+  .intro{font-size:1rem!important}
+  .portrait{max-width:300px!important;overflow:visible}
+  .portrait .halo{inset:-8%!important;filter:blur(45px)!important}
+  .chip{padding:9px 12px!important;font-size:.78rem!important;max-width:82%!important;white-space:normal!important}
+  .chip.a{left:-2%!important;top:8%!important}
+  .chip.b{right:-2%!important;bottom:10%!important}
+  .chip img{width:26px!important;height:26px!important}
+  .chip-label span{font-size:.78rem!important}
+  .stats{gap:10px!important}
+  .stat{padding:18px 14px!important}
+  .num{font-size:clamp(1.9rem,8vw,2.4rem)!important}
+  .hero-actions .btn{width:100%!important;justify-content:center!important}
+}
+@media(max-width:420px){
+  .hero h1{font-size:clamp(2.8rem,16vw,3.4rem)!important}
+  .chip.a,.chip.b{position:absolute!important}
+  .portrait{max-width:260px!important}
+}
+
+/* ---------- SECTIONS on phone ---------- */
+@media(max-width:900px){
+  section{padding:64px 0!important}
+  .sh{margin-bottom:28px!important}
+  .sh h2{font-size:clamp(2.3rem,11vw,3.2rem)!important;line-height:1!important}
+  .about{gap:22px!important}
+  .glance{padding:8px 18px!important}
+  .glance div{flex-direction:column!important;gap:2px!important;padding:11px 0!important}
+  .glance dd{text-align:left!important}
+  .svc{grid-template-columns:1fr 1fr!important;gap:12px!important}
+  .sv{padding:22px 16px!important}
+  .sv .ic{margin-bottom:22px!important;width:46px!important;height:46px!important}
+  .sv h3{font-size:1.35rem!important}
+  .sk{grid-template-columns:1fr!important;gap:12px!important}
+  .sc{padding:20px 16px!important;gap:16px!important}
+  .ring{width:78px!important;height:78px!important}
+  .pj{grid-template-columns:1fr!important}
+  .lead{gap:10px!important}
+  .lc{padding:20px!important}
+  .lc p{min-width:0!important}
+  .ct{gap:18px!important}
+  .cl{padding:8px 18px!important}
+  .cl li{padding:14px 0!important}
+  form{padding:20px 18px!important}
+  .big{padding:48px 18px!important;border-radius:26px!important}
+  .big h2{font-size:clamp(2.3rem,11vw,3.4rem)!important}
+  .big .row .btn{width:100%!important;justify-content:center!important}
+  footer .row{flex-direction:column!important;align-items:flex-start!important;gap:10px!important}
+}
+@media(max-width:560px){
+  .svc{grid-template-columns:1fr!important}
+  .tl{padding:0!important}
+}
+
+/* ---------- BACK-TO-TOP + TOAST: don't sit under Liana on phone ---------- */
+@media(max-width:760px){
+  #top{bottom:96px!important;left:auto!important;right:14px!important;transform:none!important;width:40px!important;height:40px!important}
+  #top.show{transform:none!important}
+  #toast{bottom:150px!important;left:14px!important;right:14px!important;transform:none!important;max-width:none!important;font-size:.88rem!important}
+  #toast.show{transform:none!important}
+}
+
+/* ---------- LIANA: smaller on phone, never blocks content ---------- */
+@media(max-width:760px){
+  #liana-widget{--cw:64px!important}
+  .ch-actor{width:64px!important}
+  .ch-bub{width:min(300px,calc(100vw - 32px))!important;right:0!important}
+  .ch-bub p{font-size:.88rem!important;line-height:1.6!important;max-height:170px!important}
+  .ch-menu{width:min(280px,calc(100vw - 32px))!important}
+  .ch-chat{left:10px!important;right:10px!important;bottom:12px!important;width:auto!important;height:min(520px,72svh)!important}
+  .ch-msgs{padding:12px 10px!important}
+  .ch-m{max-width:92%!important;font-size:.9rem!important}
+  .ch-links{flex-wrap:wrap!important}
+}
+@media(max-width:420px){
+  #liana-widget{--cw:56px!important}
+  .ch-actor{width:56px!important}
+  .ch-bub{width:calc(100vw - 24px)!important}
+  .ch-bub p{max-height:150px!important}
+}
+
+/* ---------- PARTICLES: lighter on phone (smooth scroll) ---------- */
+@media(max-width:760px){
+  #particles-bg{opacity:.6!important}
+  .portrait .halo{animation:none!important}
+}
+</style>
+<script>
+(function(){
+  /* NAV: close hamburger when resizing to desktop, close on link click (safety) */
+  var lk=document.getElementById('links'), bg=document.getElementById('burger');
+  if(lk && bg){
+    addEventListener('resize', function(){
+      if(innerWidth>900){ lk.classList.remove('open'); bg.setAttribute('aria-expanded','false'); }
+    });
+  }
+  /* LIANA: on phone, dock with a little more clearance so it never covers Back-to-Top */
+  /* (Liana's own dock() already runs - this only nudges the chat bottom on small screens) */
+  function fixChat(){ var chat=document.getElementById('chChat'); if(chat && innerWidth<=760){ chat.style.bottom='12px'; } }
+  addEventListener('resize', fixChat); fixChat();
+})();
+</script>
+<!-- ===== END FINAL MOBILE PATCH ===== -->
+
+</body>
+</html>
