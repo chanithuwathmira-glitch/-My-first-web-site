@@ -1725,6 +1725,43 @@ img,svg,video,canvas{max-width:100%}
 })();
 </script>
 <!-- ===== END FINAL MOBILE PATCH ===== -->
+<!-- ===== SOUND UNLOCK PATCH - PASTE BEFORE </body> (after Liana widget) ===== -->
+<style>
+#soundUnlock{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:10001;display:none;align-items:center;gap:8px;background:linear-gradient(135deg,#ffb86c,#f97316,#ea580c);color:#fff;font:800 .9rem 'Archivo',system-ui,sans-serif;border:0;border-radius:999px;padding:12px 20px;cursor:pointer;box-shadow:0 16px 40px -10px rgba(249,115,22,.7);white-space:nowrap}
+#soundUnlock.show{display:flex;animation:suPop .3s ease}
+@keyframes suPop{from{transform:translateX(-50%) translateY(10px) scale(.94);opacity:0}to{transform:translateX(-50%);opacity:1}}
+@media(max-width:760px){#soundUnlock{bottom:88px;font-size:.85rem;padding:11px 16px}}
+</style>
+<button id="soundUnlock" type="button">🔊 Tap to enable sound</button>
+<script>
+(function(){
+  var btn = document.getElementById('soundUnlock');
+  var unlocked = false;
+  function unlock(){
+    if(unlocked) return; unlocked = true;
+    try{
+      // 1) Unlock Web Audio (Chrome / Safari need a user gesture)
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if(AC){ var ctx = new AC(); if(ctx.state === 'suspended') ctx.resume(); }
+      // 2) Prime speechSynthesis - this is what Liana uses
+      if('speechSynthesis' in window){
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.getVoices();
+        var u = new SpeechSynthesisUtterance(' ');
+        u.volume = 0; u.rate = 1;
+        window.speechSynthesis.speak(u);
+      }
+    }catch(e){}
+    btn.classList.remove('show');
+  }
+  // Show the button until the user taps ANYWHERE (first gesture unlocks sound)
+  btn.classList.add('show');
+  btn.addEventListener('click', unlock);
+  document.addEventListener('pointerdown', unlock, {once:true, passive:true});
+  document.addEventListener('keydown', unlock, {once:true});
+})();
+</script>
+<!-- ===== END SOUND UNLOCK PATCH ===== -->
 
 </body>
 </html>
