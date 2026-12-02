@@ -1678,12 +1678,33 @@ img,svg,video,canvas{max-width:100%}
   .ch-bub p{max-height:100px!important;font-size:.78rem!important}
   .ch-chat{height:min(340px,46svh)!important;bottom:76px!important}
 }
+
+/* ===== LIVE MODE V14 - soft elegant glow, no harsh rotating conic ===== */
+#chActor.ch-live{filter:drop-shadow(0 0 14px rgba(255,140,40,.75)) drop-shadow(0 0 34px rgba(255,106,31,.35))}
+#chActor.ch-live::before{content:"";position:absolute;inset:-16%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,170,80,.38) 0%,rgba(255,120,30,.18) 45%,transparent 68%);
+  animation:chLiveBreathe 2.6s ease-in-out infinite}
+#chActor.ch-live::after{content:"";position:absolute;inset:-9%;border-radius:50%;pointer-events:none;
+  border:1.5px solid rgba(255,190,120,.75);box-shadow:0 0 0 3px rgba(255,140,40,.18),0 0 22px rgba(255,140,40,.45) inset;
+  animation:chLiveRing 2.6s ease-in-out infinite}
+@keyframes chLiveBreathe{0%,100%{transform:scale(.94);opacity:.75}50%{transform:scale(1.06);opacity:1}}
+@keyframes chLiveRing{0%,100%{transform:scale(.97);opacity:.65}50%{transform:scale(1.03);opacity:1}}
+#chActor.ch-live .ch-aura{opacity:.9}
+.ch-live-badge{position:absolute;top:-10px;right:-4px;z-index:5;background:linear-gradient(135deg,#ff5a3c,#e11d48);color:#fff;font:800 .62rem 'Archivo',sans-serif;padding:4px 9px 4px 7px;border-radius:999px;letter-spacing:.06em;display:none;align-items:center;gap:5px;box-shadow:0 4px 14px rgba(225,29,72,.5);white-space:nowrap}
+.ch-live-badge i{width:7px;height:7px;border-radius:50%;background:#fff;display:block;animation:chLiveDot 1.1s ease-in-out infinite}
+@keyframes chLiveDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+#chActor.ch-live .ch-live-badge{display:flex}
+.ch-bub .ch-live-words{font-size:.92rem;line-height:1.65}
+.ch-bub .ch-live-words .w-done{opacity:.18;transition:opacity .4s}
+.ch-bub .ch-live-words .w-now{color:#ffc48a;font-weight:800}
+.ch-bub .ch-live-words .w-next{opacity:.85}
+.ch-arm-up #chArmR{--ar:-140deg!important}
 </style>
 
 <div id="liana-widget">
-  <div class="ch-actor" id="chActor">
+  <div class="ch-actor" id="chActor"><span class="ch-live-badge"><i></i>LIVE</span>
     <div class="ch-bub" id="chBub" role="status" aria-live="polite"><div class="ch-bub-hd"><span class="ch-bub-dot"></span>Liana</div><p id="chTxt"></p><div class="ch-links" id="chLinks" style="display:none;padding:0 14px 12px;gap:8px"><a href="https://www.linkedin.com/in/chanithu-liyanage/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/chanithuwathmira-glitch/" target="_blank" rel="noopener">GitHub ↗</a></div><div class="ch-row ch-icon-row"><button class="ch-pill ch-icobtn" id="chPause" title="Pause" aria-label="Pause tour">⏸</button><button class="ch-pill ch-icobtn" id="chVoiceT" title="Voice: on" aria-label="Toggle voice">🔊</button><button class="ch-pill ch-icobtn" id="chExit" title="Exit tour" aria-label="Exit tour">✕</button></div></div>
-    <div class="ch-menu" id="chMenu" role="menu"><button class="ch-opt" id="chOptTour">Intro Tour (About Me &amp; Portfolio)</button><button class="ch-opt" id="chOptAsk">Ask Liana (Chat &amp; Voice)</button></div>
+    <div class="ch-menu" id="chMenu" role="menu"><button class="ch-opt" id="chOptTour">Intro Tour (About Me &amp; Portfolio)</button><button class="ch-opt" id="chOptAsk">Ask Liana (Chat &amp; Voice)</button><button class="ch-opt" id="chOptLive">🎙️ Live Mode — Talk &amp; Follow Me</button></div>
     <button class="ch-btn" id="chBtn" aria-label="Liana, the portfolio guide. Open menu"><span class="ch-aura"></span>
       <svg class="ch-svg" id="chSvg" viewBox="0 0 160 220" aria-hidden="true"><defs><radialGradient id="chF" cx=".4" cy=".3" r=".9"><stop offset="0" stop-color="#ffe0ab"/><stop offset=".6" stop-color="#ff9a3c"/><stop offset="1" stop-color="#e2620f"/></radialGradient></defs>
       <path class="ln" d="M64 132v36M96 132v36"/><ellipse class="gl" cx="58" cy="174" rx="14" ry="7"/><ellipse class="gl" cx="102" cy="174" rx="14" ry="7"/>
@@ -1704,18 +1725,32 @@ const actor=$('#chActor'),bub=$('#chBub'),txt=$('#chTxt'),menu=$('#chMenu'),chat
 const synth='speechSynthesis' in window?window.speechSynthesis:null;const S={tour:false,paused:false,voice:true,token:0,step:0,pos:{x:0,y:0}};
 const KB=[
 {k:['hello','hi ','hey','who are you','liana'],a:"Hi! I'm Liana, the clock guide of this portfolio. Ask me about Chanithu's education, skills, leadership or contact details."},
-{k:['name','who is','about','summary','tell me'],a:"Chanithu Liyanage (full name Dehiwala Liyanage Don Chanithu Wathmira) is a Management degree candidate selected for the University of Ruhuna, Sri Lanka, focused on business, management, finance and administration."},
-{k:['university','ruhuna','degree','management','campus','study'],a:"Chanithu has been selected for a Management degree at the University of Ruhuna, Sri Lanka, with a focus on Business, Management, Finance and Administration."},
-{k:['advanced','a/l','al ','a level','loyola','commerce stream','2025'],a:"G.C.E. Advanced Level 2025, Commerce stream at Loyola College, Bopitiya: Accounting A, Business Studies A, Economics B."},
-{k:['ordinary','o/l','ol ','o level','nayakakanda','archbishops','2022'],a:"G.C.E. Ordinary Level 2022/2023 at Nayakakanda Archbishops College: 7 A passes (Mathematics, Science, Commerce, Sinhala, History, Health Science, Religion), English B and Art C."},
-{k:['education','result','grade','school','academic'],a:"A/L 2025 (Loyola College, Commerce): Accounting A, Business Studies A, Economics B.\nO/L 2022/2023 (Nayakakanda Archbishops College): 7 A's, English B, Art C."},
-{k:['leader','prefect','debate','scout','cricket','media','activit','club','team'],a:"Leadership: Senior Prefect at Archbishops College (2022–2023), Junior Prefect (2021), Primary Prefect (2015–2016). Also a member of the Debate Team and Media Unit at Loyola College, the Under-19 Cricket Team and the Scout Troop."},
-{k:['skill','strength','good at','language','sinhala','english','communicat','time management'],a:"Strengths: customer service, communication, teamwork, time management and attention to detail. Fluent in Sinhala, with working and improving English. On the tech side: HTML, CSS, JavaScript, UI/UX and Git/GitHub."},
-{k:['project','portfolio','website','work','github'],a:"Projects: the Digital CV website (chanithuwathmira-glitch.github.io), this personal portfolio, and a new build coming soon."},
-{k:['where','location','live','hendala','wattala','sri lanka'],a:"Chanithu is based in Hendala, Wattala, Sri Lanka."},
-{k:['contact','email','phone','whatsapp','number','reach','hire','call'],a:"You can reach Chanithu by email at chanithuwathmira@gmail.com, or connect on LinkedIn and GitHub using the links below."}];
+{k:['name','who is','who are you','who is this','chanithu','wathmira','liyanage','start','topic','portfolio','he '],a:"Hey there! Meet Chanithu Liyanage — a Commerce-stream high achiever with 2 A's and a B at G.C.E. A/Ls, now pursuing his Management degree at the University of Ruhuna. With strong academics and leadership roots, he's building a dynamic career across digital, business, and technology!"},
+{k:['photo','face','picture','profile','identification'],a:"Hey there! Meet Chanithu Liyanage — a Commerce-stream high achiever with 2 A's and a B at G.C.E. A/Ls, now pursuing his Management degree at the University of Ruhuna. With strong academics and leadership roots, he's building a dynamic career across digital, business, and technology!"},
+{k:['download cv'],a:"Here is Chanithu's CV! You can easily download the full version as a PDF right here."},
+{k:['copy cv summary','copy summary','copy'],a:"Need a quick overview? Just click here to copy Chanithu's CV summary straight to your clipboard."},
+{k:['professional summary','about','introduction','background'],a:"Here's a look at Chanithu's background. He's a Commerce-stream student from Loyola College with a strong track record in both A/Ls and O/Ls. Beyond academics, scouting, sports, media, and debate really shaped who he is. As Senior Prefect, he picked up responsibility and consistency—and as part of different teams, he learned how to prepare, communicate, and work toward a shared goal. Today, he's building a career across digital, business, and technology, keeping things focused on three words: Learn. Grow. Achieve."},
+{k:['at a glance','glance'],a:"Let's take a quick snapshot of Chanithu. Originally from Loyola College, Bopitiya, he achieved two A's in Accounting and Business Studies and a B in Economics at the 2025 Commerce A/Ls. Now based in Wattala and studying at the University of Ruhuna, his focus is right where digital, business, and technology meet."},
+{k:['university of ruhuna','ruhuna','campus','university'],a:"He's now studying at the University of Ruhuna — celebrated as South Asia's most scenic coastal university, and one of only three Sri Lankan universities featured in the Center for World University Rankings' global Top 2000. Getting into Management from the Commerce stream is competitive, with cut-offs around a 1.45 Z-score, so earning a place there speaks volumes about his consistency and drive.",l:{label:'Visit University of Ruhuna ↗',href:'https://www.ruh.ac.lk/'}},
+{k:['loyola','nayakakanda','archbishop','college','school'],a:"He studied at Loyola College, Bopitiya for his A/Ls and Nayakakanda Archbishops College for his O/Ls — a Commerce-stream student with a strong track record in both A/Ls and O/Ls, shaped by scouting, sports, media and debate."},
+{k:['services','what i do','what can do','doing things','can '],a:"Chanithu brings together a mix of digital, business, and communication skills. He uses vibe coding with HTML, CSS, and JavaScript to build for the web, with UI and UX design being his favorite space to create clean, accessible layouts. He pairs that with a strong Commerce background in Accounting and Business Studies, backed by real leadership experience from school."},
+{k:['web development','coding','vibe coding','html','css','javascript','develop','dev','tech','ui ux design','clear layouts','readable type','accessible structure','web design','design','ui','ux'],a:"He builds websites using vibe coding with HTML, CSS, and JavaScript — though his main passion is UI and UX design, focusing on clear, readable, and accessible layouts."},
+{k:['education','education summary','the timeline'],a:"From seven A's, a B, and a C at O/Ls to two A's and a B in the 2025 Commerce A/Ls, Chanithu has now moved on to the University of Ruhuna."},
+{k:['ordinary level','2022','2023','ol','o/l','nine subjects','7a','maths','mathematics','science','english','sinhala'],a:"At G.C.E. O/Ls from Nayakakanda Archbishops College, Chanithu earned seven A's, one B, and one C — including A's in Mathematics, Science, and Commerce, along with a B in English."},
+{k:['advanced level','commerce stream','commerce','a/l','al','25','2025 al','accounting','business studies','bs','econ','economics','2a','z score','district rank','island rank','rank'],a:"In the 2025 G.C.E. Advanced Level Commerce stream at Loyola College, Bopitiya, Chanithu earned two A's in Accounting and Business Studies, along with a B in Economics. He achieved a strong Z-score of 1.5060, ranking 503rd in the district and 4,369th island-wide."},
+{k:['now','current path','degree',"bachelor's degree",'bachelor','course','faculty','management'],a:"In the 2025 A/Ls, nearly 60,000 candidates sat for the Commerce stream across Sri Lanka, and out of roughly 39,600 who qualified, only about 8,000 earn a seat in state universities — placing Chanithu among the top tier nationwide. Scoring two A's and a B with a Z-score of 1.5060, he has now been selected to the Faculty of Management and Finance at the University of Ruhuna.",l:{label:'Visit University of Ruhuna ↗',href:'https://www.ruh.ac.lk/'}},
+{k:['leadership','activity','roles','school years','senior prefect','prefect','responsibility','discipline','community','leader','captain','boss','member','scout troop','teamwork','outdoor','share','under-19 cricket','sport','match','team','media unit','media','communication','debate team','confident','public speaking'],a:"Holding student leadership roles across 2016, 2022, and 2023 — culminating as a Senior Prefect — taught Chanithu responsibility, self-discipline, and how to stay calm and lead by example under pressure. Through the Scout Troop, he built practical teamwork and outdoor discipline. Playing for the Under-19 Cricket Team shaped his match discipline and preparation. In Loyola College's Media Unit, he sharpened the creative eye he now brings to UI and UX design. As part of the Debate Team, he mastered structured thinking and confident public speaking."},
+{k:['skill','strength','good at','language','communicat','time management','foundation'],a:"Chanithu brings a well-rounded mix of technical and business skills — from web development with HTML, CSS, JavaScript, and GitHub, to clear UI/UX design, alongside a strong Commerce foundation, leadership, and teamwork."},
+{k:['projects','work','github','git','site','website','http','digital cv','cv','coming soon','future project','future'],a:"In his projects section, Chanithu showcases two live builds hosted on GitHub Pages — a clean one-page Digital CV website and this Personal Portfolio that brings his journey, skills, and achievements together — with more user-focused builds already on the way."},
+{k:['contact','touch','hire','phone','whatsapp','number','reach','call'],a:"Want to connect with Chanithu? You can reach him by email, LinkedIn, or GitHub Pages, or use the contact form right here — based in Wattala, Sri Lanka, and studying at the University of Ruhuna. You can easily send him an email right here."},
+{k:['email','gmail','mail'],a:"You can email Chanithu at chanithuwathmira@gmail.com.",l:{label:'Email Chanithu ↗',href:'mailto:chanithuwathmira@gmail.com'}},
+{k:['location','live','where'],a:"Chanithu is based in Wattala, Sri Lanka.",l:{label:'Open Map ↗',href:'https://maps.app.goo.gl/79HRvDjJ84wCLzN19'}},
+{k:['age','old'],a:"Chanithu is 20 years old."},
+{k:['gender','sex'],a:"Chanithu is male."},
+{k:['civic status','single','married','relationship'],a:"Chanithu is single."}
+];
 function localAnswer(q){q=' '+q.toLowerCase()+' ';let best=null,sc=0;for(const e of KB){const s=e.k.filter(w=>q.includes(w)).length;if(s>sc){sc=s;best=e}}return best?best.a:"I only know what's on this portfolio, so I can't answer that one. Try asking about education, skills, leadership, projects or contact details."}
-async function askLianaAI(q){return localAnswer(q)} window.askLianaAI=askLianaAI;
+async function askLianaAI(q){return localAnswer(q)} window.__lianaKB=KB; window.askLianaAI=askLianaAI;
 const STEPS=[
 {sel:'#home h1',t:"Hi, I'm Liana! Welcome to the portfolio of Chanithu Liyanage, a Commerce graduate heading to the University of Ruhuna to study Management."},
 {sel:'#about h2',t:"This is the summary. Chanithu is building a career across digital, business and technology, guided by three words: learn, grow, achieve."},
@@ -1733,7 +1768,7 @@ let voice=null;function pickVoice(){if(!synth)return null;const vs=synth.getVoic
 if(synth){synth.onvoiceschanged=()=>voice=pickVoice();voice=pickVoice()}
 function speak(text){return new Promise(res=>{if(!S.voice||!synth)return res();try{synth.cancel();
   // Pronunciation fix: display stays "Chanithu Liyanage", but voice says it phonetically
-  let spoken=text.replace(/Chanithu Liyanage/g,'Chanithu Liyana-gay').replace(/Liyanage/g,'Liyana-gay').replace(/Chanithu/g,'chanithu');
+  let spoken=text.replace(/Chanithu Liyanage/g,'Chaa-nee-thu Lee-ya-naa-gay').replace(/Liyanage/g,'Lee-ya-naa-gay').replace(/Chanithu/g,'Chaa-nee-thu').replace(/Liana/g,'Lee-ah-na');
   const u=new SpeechSynthesisUtterance(spoken);if(voice){u.voice=voice;u.lang=voice.lang}else u.lang='en-US';u.rate=0.95;u.pitch=1.1;const fin=()=>{clearTimeout(to);res()};const to=setTimeout(fin,spoken.length*130+6000);u.onend=u.onerror=fin;synth.speak(u)}catch(e){res()}})}
 function stopSpeech(){try{synth&&synth.cancel()}catch(e){}}
 function setVoice(on){S.voice=on;const l='Voice: '+(on?'on':'off');var vt=$('#chVoiceT');if(vt){vt.textContent=on?'🔊':'🔇';vt.title=l;vt.setAttribute('aria-label',l)}var vc=$('#chVoiceC');if(vc)vc.textContent=l;if(!on)stopSpeech()}
@@ -1757,7 +1792,7 @@ const openMenu=()=>{bub.classList.remove('show');menu.classList.add('show')};
 function closeMenu(){menu.classList.remove('show');if(S.tour)bub.classList.add('show')}
 let chClickTimer=null;
 $('#chBtn').onclick=e=>{e.stopPropagation();
- if(chClickTimer){clearTimeout(chClickTimer);chClickTimer=null;return} // second click = dblclick handler will run
+ if(liveOn){stopLive();return} if(chClickTimer){clearTimeout(chClickTimer);chClickTimer=null;return} // second click = dblclick handler will run
  chClickTimer=setTimeout(()=>{chClickTimer=null;
   if(S.tour){ if(S.paused) resumeTour(); else pauseTour(); return; }
   menu.classList.contains('show')?closeMenu():(bub.classList.remove('show'),menu.classList.add('show'));
@@ -1771,8 +1806,8 @@ $('#chVoiceT').onclick=$('#chVoiceC').onclick=()=>setVoice(!S.voice);
 function openChat(){chat.classList.add('show');if(!msgs.children.length)add('b',"Hi, I'm Liana! Ask me about Chanithu's education, skills, leadership or projects. Type below or tap the mic.");inp.focus()}
 function closeChat(){chat.classList.remove('show');stopSpeech();talk(false);try{rec&&rec.abort()}catch(e){}}
 $('#chClose').onclick=closeChat;
-function add(c,t){const d=document.createElement('div');d.className='ch-m '+c;d.textContent=t;if(/linkedin|github/i.test(t)){const l=document.createElement('div');l.className='ch-links';l.innerHTML='<a href="https://www.linkedin.com/in/chanithu-liyanage/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/chanithuwathmira-glitch/" target="_blank" rel="noopener">GitHub ↗</a>';d.appendChild(l);}msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
-async function send(){const q=inp.value.trim();if(!q)return;inp.value='';add('u',q);const w=add('b','');w.innerHTML='<span class="ch-typing"><i></i><i></i><i></i></span>';let a;try{a=await askLianaAI(q)}catch(e){a="Sorry, I couldn't answer that right now. Please try again."}await sleep(1900);w.textContent=a;if(/linkedin|github/i.test(a)){const l=document.createElement('div');l.className='ch-links';l.innerHTML='<a href="https://www.linkedin.com/in/chanithu-liyanage/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/chanithuwathmira-glitch/" target="_blank" rel="noopener">GitHub ↗</a>';w.appendChild(l);}msgs.scrollTop=msgs.scrollHeight;talk(true);await speak(a);talk(false)}
+function add(c,t){const d=document.createElement('div');d.className='ch-m '+c;d.textContent=t;if(/linkedin|github/i.test(t)){const l=document.createElement('div');l.className='ch-links';l.innerHTML='<a href="https://www.linkedin.com/in/chanithu-liyanage/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/chanithuwathmira-glitch/" target="_blank" rel="noopener">GitHub ↗</a>';d.appendChild(l);}const _kbHit=KB.find(e=>e.l&&t===e.a);if(_kbHit){const l=document.createElement('div');l.className='ch-links';l.innerHTML='<a href="'+_kbHit.l.href+'" target="_blank" rel="noopener">'+_kbHit.l.label+'</a>';d.appendChild(l);}msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
+async function send(){const q=inp.value.trim();if(!q)return;inp.value='';add('u',q);const w=add('b','');w.innerHTML='<span class="ch-typing"><i></i><i></i><i></i></span>';let a;try{a=await askLianaAI(q)}catch(e){a="Sorry, I couldn't answer that right now. Please try again."}await sleep(1900);w.textContent=a;if(/linkedin|github/i.test(a)){const l=document.createElement('div');l.className='ch-links';l.innerHTML='<a href="https://www.linkedin.com/in/chanithu-liyanage/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/chanithuwathmira-glitch/" target="_blank" rel="noopener">GitHub ↗</a>';w.appendChild(l);}const _kbHit2=KB.find(e=>e.l&&a===e.a);if(_kbHit2){const l=document.createElement('div');l.className='ch-links';l.innerHTML='<a href="'+_kbHit2.l.href+'" target="_blank" rel="noopener">'+_kbHit2.l.label+'</a>';w.appendChild(l);}msgs.scrollTop=msgs.scrollHeight;talk(true);await speak(a);talk(false)}
 inp.onkeydown=e=>{if(e.key==='Enter')send()};
 var _sendBtn=document.getElementById('chSend');if(_sendBtn){_sendBtn.onclick=send;_sendBtn.addEventListener('touchstart',function(e){e.preventDefault();send()},{passive:false});}
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,listening=false;
@@ -1785,9 +1820,97 @@ addEventListener('pagehide',stopSpeech);
 if(!SR)mic.title='Voice input not supported in this browser';
 actor.style.transitionDuration='0ms';dock(0);
 requestAnimationFrame(()=>requestAnimationFrame(()=>{dock(900);setTimeout(()=>{if(!S.tour){actor.classList.add('ch-wave');setTimeout(()=>actor.classList.remove('ch-wave'),3000)}},1200)}));
+
+/* ===== LIVE MODE V13 ===== */
+const LIVE=[
+{id:'home-name',k:['name','who','who are you','who is this','chanithu','wathmira','liyanage','start','topic','portfolio'],find:()=>document.querySelector('#home h1'),side:'left',text:KB[1].a},
+{id:'home-photo',k:['photo','face','picture','profile','identification'],find:()=>document.querySelector('#home img'),side:'right',text:KB[2].a},
+{id:'home-dl',k:['download cv'],find:()=>[...document.querySelectorAll('#home a, #home button')].find(e=>/download cv/i.test(e.textContent)),side:'left',text:KB[3].a},
+{id:'home-copy',k:['copy cv summary','copy summary'],find:()=>[...document.querySelectorAll('#home a, #home button')].find(e=>/copy.*summary/i.test(e.textContent)),side:'right',text:KB[4].a},
+{id:'about-sum',k:['professional summary','introduction','background'],find:()=>[...document.querySelectorAll('#about h2, #about h3')].find(e=>/professional summary/i.test(e.textContent)),side:'right',text:KB[5].a},
+{id:'about-glance',k:['at a glance','glance'],find:()=>[...document.querySelectorAll('#about *')].find(e=>e.children.length===0&&/at a glance/i.test(e.textContent)),side:'right',text:KB[6].a},
+{id:'about-ruhuna',k:['university of ruhuna','ruhuna','campus','university'],find:()=>[...document.querySelectorAll('#about *')].find(e=>e.children.length===0&&/university of ruhuna/i.test(e.textContent)),side:'right',text:KB[7].a,link:KB[7].l},
+{id:'about-loyola',k:['loyola college','nayakakanda','archbishop','college','school','loyola'],find:()=>[...document.querySelectorAll('#about *')].find(e=>e.children.length===0&&/loyola college/i.test(e.textContent)),side:'right',text:KB[8].a},
+{id:'svc-what',k:['services','what i do','what can do','doing things'],find:()=>[...document.querySelectorAll('#services h2, #services h3')].find(e=>/what i do/i.test(e.textContent))||document.querySelector('#services h2'),side:'right',text:KB[9].a},
+{id:'svc-web',k:['web development','coding','vibe coding','html','css','javascript','develop','dev','tech','ui ux design','clear layouts','readable type','accessible structure','web design','design','ui','ux'],find:()=>[...document.querySelectorAll('#services *')].find(e=>e.children.length===0&&/web development/i.test(e.textContent)),side:'below',up:true,text:KB[10].a},
+{id:'edu-timeline',k:['education','education summary'],find:()=>[...document.querySelectorAll('#education h2, #education h3')].find(e=>/timeline/i.test(e.textContent))||document.querySelector('#education h2'),side:'right',text:KB[11].a},
+{id:'edu-ol',k:['ordinary level','2022','2023','ol','o/l','nine subjects','7a','maths','mathematics','science','english','sinhala'],find:()=>[...document.querySelectorAll('#education *')].find(e=>e.children.length===0&&/ordinary level/i.test(e.textContent)),side:'right',text:KB[12].a},
+{id:'edu-al',k:['advanced level','commerce stream','commerce','a/l','al','accounting','business studies','bs','econ','economics','2a','z score','district rank','island rank','rank'],find:()=>[...document.querySelectorAll('#education *')].find(e=>e.children.length===0&&/advanced level/i.test(e.textContent)),side:'left',text:KB[13].a},
+{id:'edu-now',k:['now','current path','degree',"bachelor's degree",'bachelor','course','faculty','management'],find:()=>[...document.querySelectorAll('#education *')].find(e=>e.children.length===0&&/current path|university of ruhuna/i.test(e.textContent)),side:'right',text:KB[14].a,link:KB[14].l},
+{id:'lead-all',k:['leadership','activity','roles','school years','senior prefect','prefect','responsibility','discipline','community','leader','captain','boss','member','scout troop','teamwork','outdoor','share','under-19 cricket','sport','match','team','media unit','media','communication','debate team','confident','public speaking'],multi:[
+ {find:()=>[...document.querySelectorAll('#leadership *')].find(e=>e.children.length===0&&/senior prefect/i.test(e.textContent)),text:"Holding student leadership roles across 2016, 2022, and 2023 — culminating as a Senior Prefect — taught Chanithu responsibility, self-discipline, and how to stay calm and lead by example under pressure."},
+ {find:()=>[...document.querySelectorAll('#leadership *')].find(e=>e.children.length===0&&/scout troop/i.test(e.textContent)),text:"Through the Scout Troop, he built practical teamwork and outdoor discipline — learning adaptability, shared responsibility, and how to take initiative in any group."},
+ {find:()=>[...document.querySelectorAll('#leadership *')].find(e=>e.children.length===0&&/cricket/i.test(e.textContent)),text:"Playing for the Under-nineteen Cricket Team shaped his match discipline and preparation, teaching him how to play a defined role and stay resilient for the team."},
+ {find:()=>[...document.querySelectorAll('#leadership *')].find(e=>e.children.length===0&&/media unit/i.test(e.textContent)),text:"In Loyola College's Media Unit, Chanithu helped capture and present school events through clear communication — sharpening the creative eye he now brings to UI and UX design."},
+ {find:()=>[...document.querySelectorAll('#leadership *')].find(e=>e.children.length===0&&/debate team/i.test(e.textContent)),text:"As part of the Debate Team at Loyola College, he mastered structured thinking, building evidence-backed arguments, active listening, and confident public speaking."}],side:'below',text:''},
+{id:'skills',k:['skill','strength','good at','language','foundation'],find:()=>document.querySelector('#skills h2'),side:'right',text:KB[16].a},
+{id:'projects',k:['projects','work','github','git','site','website','http','digital cv','cv','coming soon','future project','future'],find:()=>document.querySelector('#projects h2'),side:'below',text:KB[17].a},
+{id:'contact',k:['contact','touch','hire','phone','whatsapp','number','reach','call'],find:()=>[...document.querySelectorAll('#contact button, #contact a')].find(e=>/message|send/i.test(e.textContent))||document.querySelector('#contact h2'),side:'right',text:KB[18].a},
+{id:'email',k:['email','gmail','mail'],find:()=>document.querySelector('#contact h2'),side:'right',text:KB[19].a,link:KB[19].l},
+{id:'location',k:['location','live','where'],find:()=>document.querySelector('#contact h2'),side:'right',text:KB[20].a,link:KB[20].l},
+{id:'age',k:['age','old'],find:()=>document.querySelector('#about h2'),side:'right',text:KB[21].a},
+{id:'gender',k:['gender','sex'],find:()=>document.querySelector('#about h2'),side:'right',text:KB[22].a},
+{id:'civic',k:['civic status','single','married','relationship'],find:()=>document.querySelector('#about h2'),side:'right',text:KB[23].a}
+];
+let liveRec=null, liveOn=false, liveBusy=false;
+function findLive(q){q=' '+q.toLowerCase()+' ';let best=null,sc=0;for(const e of LIVE){const s=e.k.filter(w=>q.includes(w)).length;if(s>sc){sc=s;best=e}}return sc>0?best:null}
+function livePlace(el,side){const r=el.getBoundingClientRect(),W=actor.offsetWidth,H=actor.offsetHeight;let x,y;if(side==='left'){x=Math.max(8,r.left-W-10);y=Math.min(Math.max(r.top+r.height/2-H/2,70),innerHeight-H-8)}else if(side==='right'){x=Math.min(innerWidth-W-8,r.right+10);y=Math.min(Math.max(r.top+r.height/2-H/2,70),innerHeight-H-8)}else{x=Math.min(Math.max(r.left+r.width/2-W/2,8),innerWidth-W-8);y=Math.min(r.bottom+8,innerHeight-H-8)}place(x,y,1100)}
+async function liveBubble(text, link){
+  bub.classList.add('show'); const lk=$('#chLinks');
+  if(lk){ if(link){lk.style.display='flex';lk.innerHTML='<a href="'+link.href+'" target="_blank" rel="noopener">'+link.label+'</a>'} else lk.style.display='none' }
+  const words=text.split(/\s+/); const total=Math.max(3000, words.length*420);
+  const win=6; let idx=0;
+  const render=()=>{ const vis=words.slice(idx, idx+win); txt.innerHTML='<span class="ch-live-words">'+vis.map((w,i)=>'<span class="'+(i===0?'w-now':(i<2?'w-next':''))+'">'+w+'</span>').join(' ')+'</span>' };
+  render();
+  const step=Math.max(280, total/words.length);
+  return new Promise(res=>{ const iv=setInterval(()=>{ idx++; if(idx>=words.length){clearInterval(iv);res()} else render() }, step); S._liveIv=iv; });
+}
+async function liveGo(entry){
+  if(entry.multi){
+    for(const m of entry.multi){const el=m.find&&m.find();if(!el||!liveOn)continue;el.scrollIntoView({behavior:'smooth',block:'center'});await sleep(800);if(!liveOn)return;livePlace(el,'below');aim(el);talk(true);await Promise.all([liveBubble(m.text,null), speak(m.text)]);talk(false);await sleep(300)}return;
+  }
+  const el=entry.find&&entry.find();if(!el){talk(true);await speak("I couldn't find that section on this page. Try another one.");talk(false);return}
+  el.scrollIntoView({behavior:'smooth',block:'center'});await sleep(800);if(!liveOn)return;livePlace(el,entry.side||'right');
+  if(entry.up)actor.classList.add('ch-arm-up');else actor.classList.remove('ch-arm-up');
+  aim(el); talk(true);
+  await Promise.all([liveBubble(entry.text, entry.link||null), speak(entry.text)]);
+  talk(false); actor.classList.remove('ch-arm-up');
+  if(entry.link)await sleep(2200);
+  if(liveOn){txt.textContent="Listening... say education, skills, projects, leadership or contact.";bub.classList.add('show')}
+}
+async function handleLive(q){
+  if(liveBusy||!liveOn)return;liveBusy=true;
+  const e=findLive(q);
+  if(!e){talk(true);await speak("I didn't catch that. Try education, skills, projects, leadership or contact.");talk(false);liveBusy=false;return}
+  await liveGo(e);liveBusy=false;
+}
+function startLive(){
+  stopAll();closeChat();menu.classList.remove('show');liveOn=true;actor.classList.add('ch-live');
+  bub.classList.add('show');txt.textContent="Live Mode on — I'm listening! Say education, skills, projects, leadership or contact. Tap me again to stop.";
+  const SR2=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR2){txt.textContent="Live voice isn't supported in this browser. Type your question in Ask Liana chat instead — it has the same answers.";bub.classList.add('show');return}
+  let restarts=0;
+  try{
+    liveRec=new SR2();liveRec.lang='en-US';liveRec.continuous=false;liveRec.interimResults=false;liveRec.maxAlternatives=1;
+    liveRec.onresult=ev=>{for(let i=ev.resultIndex;i<ev.results.length;i++){if(ev.results[i].isFinal)handleLive(ev.results[i][0].transcript)}};
+    liveRec.onerror=ev=>{ if(!liveOn)return; const err=(ev&&ev.error)||''; if(err==='not-allowed'||err==='service-not-allowed'){ txt.textContent="Mic is blocked. Tap the lock icon in the address bar, allow Microphone, then try Live Mode again."; } };
+    liveRec.onend=()=>{ if(!liveOn)return; restarts++; if(restarts>8)return; setTimeout(()=>{ if(!liveOn)return; try{liveRec.start()}catch(e){} }, 600); };
+    liveRec.start();
+  }catch(e){ if(liveOn)txt.textContent="I couldn't start the microphone. Please allow mic access and try again." }
+}
+function stopLive(){
+  liveOn=false;liveBusy=false;try{clearInterval(S._liveIv)}catch(e){}actor.classList.remove('ch-live','ch-arm-up');bub.classList.remove('show');
+  try{liveRec&&liveRec.stop()}catch(e){}liveRec=null;stopSpeech();talk(false);dock();
+}
+const _liveBtn=document.getElementById('chOptLive');
+if(_liveBtn)_liveBtn.onclick=()=>{menu.classList.remove('show');startLive()};
+// Tapping Liana while live stops live mode
+const _origBtn=$('#chBtn');
+
 })();
 </script>
 <!-- ================= END LIANA WIDGET ================= -->
+
 <!-- ===== BACK-TO-TOP CENTER PATCH - PASTE BEFORE </body> ===== -->
 <style>
 /* Back-to-Top: centered on phone EXACTLY like desktop */
