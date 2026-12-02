@@ -1688,7 +1688,8 @@ img,svg,video,canvas{max-width:100%}
   border:1px solid rgba(255,200,130,.55);box-shadow:0 0 24px rgba(255,140,40,.25) inset,0 0 18px rgba(255,140,40,.15);
   animation:chLiveBreathe 3s ease-in-out infinite}
 @keyframes chLiveBreathe{0%,100%{transform:scale(.96);opacity:.7}50%{transform:scale(1.04);opacity:1}}
-/* V18 - original screenshot glow restored, rotating glow removed */
+/* V19 - left arm fix: arms drawn ON TOP of face, never hidden behind it in live */
+#chActor.ch-live #chArmL,#chActor.ch-live #chArmR{opacity:1!important;visibility:visible!important}
 #chActor.ch-live .ch-aura{animation:chPulse 3s ease-in-out infinite;opacity:.75} /* breathing glow stays on in live too */
 #chActor.ch-live .ch-aura{opacity:.9}
 .ch-live-badge{position:absolute;top:-10px;right:-4px;z-index:5;background:linear-gradient(135deg,#ff5a3c,#e11d48);color:#fff;font:800 .62rem 'Archivo',sans-serif;padding:4px 9px 4px 7px;border-radius:999px;letter-spacing:.06em;display:none;align-items:center;gap:5px;box-shadow:0 4px 14px rgba(225,29,72,.5);white-space:nowrap}
@@ -1737,12 +1738,13 @@ img,svg,video,canvas{max-width:100%}
     <button class="ch-btn" id="chBtn" aria-label="Liana, the portfolio guide. Open menu"><span class="ch-aura"></span>
       <svg class="ch-svg" id="chSvg" viewBox="0 0 160 220" aria-hidden="true"><defs><radialGradient id="chF" cx=".4" cy=".3" r=".9"><stop offset="0" stop-color="#ffe0ab"/><stop offset=".6" stop-color="#ff9a3c"/><stop offset="1" stop-color="#e2620f"/></radialGradient></defs>
       <path class="ln" d="M64 132v36M96 132v36"/><ellipse class="gl" cx="58" cy="174" rx="14" ry="7"/><ellipse class="gl" cx="102" cy="174" rx="14" ry="7"/>
-      <g class="ch-arm" id="chArmL"><g class="ch-in"><path class="ln" d="M26 98v40"/><circle class="gl" cx="26" cy="142" r="8"/></g></g>
-      <g class="ch-arm" id="chArmR"><g class="ch-in"><path class="ln" d="M134 98v40"/><circle class="gl" cx="134" cy="142" r="8"/></g></g>
       <rect x="70" y="8" width="20" height="12" rx="4" fill="#8a3a0c"/>
       <g class="ch-face"><circle cx="80" cy="80" r="58" fill="url(#chF)" stroke="#8a3a0c" stroke-width="5"/><circle cx="80" cy="80" r="50" fill="none" stroke="#8a3a0c" stroke-width="4" stroke-dasharray="2.2 24.8" opacity=".6"/><line class="ch-hr" x1="80" y1="80" x2="80" y2="52" stroke="#8a3a0c" stroke-width="4" stroke-linecap="round" opacity=".35"/><line class="ch-min" x1="80" y1="80" x2="80" y2="38" stroke="#8a3a0c" stroke-width="3" stroke-linecap="round" opacity=".35"/>
       <g class="ch-eyes"><ellipse cx="62" cy="72" rx="10" ry="12" fill="#fff" stroke="#5a2206" stroke-width="2.5"/><ellipse cx="98" cy="72" rx="10" ry="12" fill="#fff" stroke="#5a2206" stroke-width="2.5"/><circle class="ch-p" cx="62" cy="74" r="5" fill="#2b1004"/><circle class="ch-p" cx="98" cy="74" r="5" fill="#2b1004"/></g>
-      <path d="M52 55q10-7 20-1M88 54q10-6 20 1" stroke="#5a2206" stroke-width="3.5" stroke-linecap="round" fill="none"/><circle cx="48" cy="92" r="6" fill="#ff5a1f" opacity=".35"/><circle cx="112" cy="92" r="6" fill="#ff5a1f" opacity=".35"/><path class="ch-mouth" d="M64 98q16 14 32 0" stroke="#5a2206" stroke-width="4" stroke-linecap="round" fill="none"/></g></svg>
+      <path d="M52 55q10-7 20-1M88 54q10-6 20 1" stroke="#5a2206" stroke-width="3.5" stroke-linecap="round" fill="none"/><circle cx="48" cy="92" r="6" fill="#ff5a1f" opacity=".35"/><circle cx="112" cy="92" r="6" fill="#ff5a1f" opacity=".35"/><path class="ch-mouth" d="M64 98q16 14 32 0" stroke="#5a2206" stroke-width="4" stroke-linecap="round" fill="none"/></g>
+      <g class="ch-arm" id="chArmL"><g class="ch-in"><path class="ln" d="M26 98v40"/><circle class="gl" cx="26" cy="142" r="8"/></g></g>
+      <g class="ch-arm" id="chArmR"><g class="ch-in"><path class="ln" d="M134 98v40"/><circle class="gl" cx="134" cy="142" r="8"/></g></g>
+    </svg>
     </button>
   </div>
   <section class="ch-chat" id="chChat" aria-label="Ask Liana" style="min-height:0;padding:0"><div class="ch-hd"><span>Ask Liana</span><span class="ch-row"><button class="ch-pill" id="chVoiceC">Voice: on</button><button class="ch-pill" id="chClose" title="Close chat">✕</button></span></div><div class="ch-msgs" id="chMsgs"></div><div class="ch-in-row"><button class="ch-ic" id="chMic" aria-label="Speak your question">🎤</button><input id="chInput" type="text" placeholder="Ask about education, skills…" autocomplete="off"><button class="ch-ic" id="chSend" aria-label="Send">➤</button></div></section>
