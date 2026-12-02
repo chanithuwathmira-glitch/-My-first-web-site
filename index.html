@@ -1757,7 +1757,7 @@ const actor=$('#chActor'),bub=$('#chBub'),txt=$('#chTxt'),menu=$('#chMenu'),chat
 const synth='speechSynthesis' in window?window.speechSynthesis:null;const S={tour:false,paused:false,voice:true,token:0,step:0,pos:{x:0,y:0}};
 const KB=[
 {k:['hello','hi ','hey','whats up',"what's up",'yoo','yo','liana','hello liana','hi liana','hey liana'],a:"Hello! I'm Liana, Chanithu's AI assistant. What would you like to know about his portfolio? You can ask me about his education, skills, leadership, projects, or how to get in touch."},
-{k:['name','who is','who are you','who is this','chanithu','wathmira','liyanage','start','topic','portfolio','what is the name','he'],a:"Hey there! Meet Chanithu Liyanage — a Commerce-stream high achiever with 2 A's and a B at G.C.E. A/Ls, now pursuing his Management degree at the University of Ruhuna. With strong academics and leadership roots, he's building a dynamic career across digital, business, and technology!"},
+{k:['name','who is','who are you','who is this','chanithu','wathmira','liyanage','start','topic','portfolio','he'],a:"Hey there! Meet Chanithu Liyanage — a Commerce-stream high achiever with 2 A's and a B at G.C.E. A/Ls, now pursuing his Management degree at the University of Ruhuna. With strong academics and leadership roots, he's building a dynamic career across digital, business, and technology!"},
 {k:['photo','face','picture','profile','identification'],a:"Hey there! Meet Chanithu Liyanage — a Commerce-stream high achiever with 2 A's and a B at G.C.E. A/Ls, now pursuing his Management degree at the University of Ruhuna. With strong academics and leadership roots, he's building a dynamic career across digital, business, and technology!"},
 {k:['download cv','download'],a:"Here is Chanithu's CV! You can easily download the full version as a PDF right here."},
 {k:['copy cv summary','copy summary','copy'],a:"Need a quick overview? Just click here to copy Chanithu's CV summary straight to your clipboard."},
@@ -1865,7 +1865,7 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>{dock(900);setTimeout(()=>{i
 /* ===== LIVE MODE V13 ===== */
 const LIVE=[
 {id:'greet',k:['hello','hi ','hey','whats up',"what's up",'yoo','yo','liana','hello liana','hi liana','hey liana'],dock:true,text:KB[0].a},
-{id:'home-name',k:['name','who','who is this','chanithu','wathmira','liyanage','start','topic','portfolio','what is the name','he'],find:()=>document.querySelector('#home h1'),side:'left',text:KB[1].a},
+{id:'home-name',k:['name','who','who is this','chanithu','wathmira','liyanage','start','topic','portfolio','he'],find:()=>document.querySelector('#home h1'),side:'left',text:KB[1].a},
 {id:'home-photo',k:['photo','face','picture','profile','identification'],find:()=>document.querySelector('#home img'),side:'right',text:KB[2].a},
 {id:'home-dl',k:['download cv','download'],find:()=>[...document.querySelectorAll('#home a, #home button')].find(e=>/download cv/i.test(e.textContent)),side:'left',text:KB[3].a},
 {id:'home-copy',k:['copy cv summary','copy summary','copy'],find:()=>[...document.querySelectorAll('#home a, #home button')].find(e=>/copy.*summary/i.test(e.textContent)),side:'right',text:KB[4].a},
