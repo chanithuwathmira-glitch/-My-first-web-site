@@ -1571,6 +1571,7 @@ img,svg,video,canvas{max-width:100%}
 .ch-talk .ch-face{animation:chTilt 1.6s ease-in-out infinite alternate}
 .ch-talk .ch-in{animation:chGest .9s ease-in-out infinite alternate}
 .ch-talk #chArmR .ch-in{animation-delay:-.45s}
+.ch-talk #chArmR .ch-in{animation-delay:-.45s}
 .ch-actor .pt .ch-in{animation:none!important}
 .ch-still *{animation-play-state:paused!important}
 @keyframes chBob{50%{transform:translateY(-6px) rotate(1.5deg)}}
@@ -1688,8 +1689,8 @@ img,svg,video,canvas{max-width:100%}
   border:1px solid rgba(255,200,130,.55);box-shadow:0 0 24px rgba(255,140,40,.25) inset,0 0 18px rgba(255,140,40,.15);
   animation:chLiveBreathe 3s ease-in-out infinite}
 @keyframes chLiveBreathe{0%,100%{transform:scale(.96);opacity:.7}50%{transform:scale(1.04);opacity:1}}
-/* V19 - left arm fix: arms drawn ON TOP of face, never hidden behind it in live */
-#chActor.ch-live #chArmL,#chActor.ch-live #chArmR{opacity:1!important;visibility:visible!important}
+/* V20 - original pointing: arms stay BEHIND the face, never cross over it.
+   The pointing angle is locked per side so an arm only ever sticks OUT sideways. */
 #chActor.ch-live .ch-aura{animation:chPulse 3s ease-in-out infinite;opacity:.75} /* breathing glow stays on in live too */
 #chActor.ch-live .ch-aura{opacity:.9}
 .ch-live-badge{position:absolute;top:-10px;right:-4px;z-index:5;background:linear-gradient(135deg,#ff5a3c,#e11d48);color:#fff;font:800 .62rem 'Archivo',sans-serif;padding:4px 9px 4px 7px;border-radius:999px;letter-spacing:.06em;display:none;align-items:center;gap:5px;box-shadow:0 4px 14px rgba(225,29,72,.5);white-space:nowrap}
@@ -1738,12 +1739,12 @@ img,svg,video,canvas{max-width:100%}
     <button class="ch-btn" id="chBtn" aria-label="Liana, the portfolio guide. Open menu"><span class="ch-aura"></span>
       <svg class="ch-svg" id="chSvg" viewBox="0 0 160 220" aria-hidden="true"><defs><radialGradient id="chF" cx=".4" cy=".3" r=".9"><stop offset="0" stop-color="#ffe0ab"/><stop offset=".6" stop-color="#ff9a3c"/><stop offset="1" stop-color="#e2620f"/></radialGradient></defs>
       <path class="ln" d="M64 132v36M96 132v36"/><ellipse class="gl" cx="58" cy="174" rx="14" ry="7"/><ellipse class="gl" cx="102" cy="174" rx="14" ry="7"/>
+            <g class="ch-arm" id="chArmL"><g class="ch-in"><path class="ln" d="M26 98v40"/><circle class="gl" cx="26" cy="142" r="8"/></g></g>
+      <g class="ch-arm" id="chArmR"><g class="ch-in"><path class="ln" d="M134 98v40"/><circle class="gl" cx="134" cy="142" r="8"/></g></g>
       <rect x="70" y="8" width="20" height="12" rx="4" fill="#8a3a0c"/>
       <g class="ch-face"><circle cx="80" cy="80" r="58" fill="url(#chF)" stroke="#8a3a0c" stroke-width="5"/><circle cx="80" cy="80" r="50" fill="none" stroke="#8a3a0c" stroke-width="4" stroke-dasharray="2.2 24.8" opacity=".6"/><line class="ch-hr" x1="80" y1="80" x2="80" y2="52" stroke="#8a3a0c" stroke-width="4" stroke-linecap="round" opacity=".35"/><line class="ch-min" x1="80" y1="80" x2="80" y2="38" stroke="#8a3a0c" stroke-width="3" stroke-linecap="round" opacity=".35"/>
       <g class="ch-eyes"><ellipse cx="62" cy="72" rx="10" ry="12" fill="#fff" stroke="#5a2206" stroke-width="2.5"/><ellipse cx="98" cy="72" rx="10" ry="12" fill="#fff" stroke="#5a2206" stroke-width="2.5"/><circle class="ch-p" cx="62" cy="74" r="5" fill="#2b1004"/><circle class="ch-p" cx="98" cy="74" r="5" fill="#2b1004"/></g>
       <path d="M52 55q10-7 20-1M88 54q10-6 20 1" stroke="#5a2206" stroke-width="3.5" stroke-linecap="round" fill="none"/><circle cx="48" cy="92" r="6" fill="#ff5a1f" opacity=".35"/><circle cx="112" cy="92" r="6" fill="#ff5a1f" opacity=".35"/><path class="ch-mouth" d="M64 98q16 14 32 0" stroke="#5a2206" stroke-width="4" stroke-linecap="round" fill="none"/></g>
-      <g class="ch-arm" id="chArmL"><g class="ch-in"><path class="ln" d="M26 98v40"/><circle class="gl" cx="26" cy="142" r="8"/></g></g>
-      <g class="ch-arm" id="chArmR"><g class="ch-in"><path class="ln" d="M134 98v40"/><circle class="gl" cx="134" cy="142" r="8"/></g></g>
     </svg>
     </button>
   </div>
@@ -1807,7 +1808,7 @@ function setVoice(on){S.voice=on;const l='Voice: '+(on?'on':'off');var vt=$('#ch
 function place(x,y,ms){actor.style.transitionDuration=ms+'ms';actor.style.transform=`translate(${x}px,${y}px)`;S.pos={x,y};const cls=(el)=>{el.classList.toggle('below',y<260);el.classList.toggle('lft',x<innerWidth/2)};cls(bub);cls(menu);bub.classList.toggle('ch-flip', x<150 && innerWidth>420); if(innerWidth<=420) bub.classList.remove('ch-flip');}
 function dock(ms=900){const W=actor.offsetWidth,H=actor.offsetHeight;place(innerWidth-W-16,innerHeight-H-16,ms);chat.style.bottom=(H+30)+'px';aim(null)}
 function textRect(el){const r=document.createRange();r.selectNodeContents(el);return r.getBoundingClientRect()}
-function aim(el){const L=$('#chArmL'),R=$('#chArmR');[L,R].forEach(a=>{a.style.setProperty('--ar','0deg');a.classList.remove('pt')});svg.style.setProperty('--lx','0px');svg.style.setProperty('--ly','0px');if(!el)return;const b=actor.getBoundingClientRect(),t=textRect(el),sc=b.width/160,tx=t.left+Math.min(t.width,200)/2,ty=t.top+t.height/2;const left=tx<b.left+b.width/2,arm=left?L:R,sx=b.left+(left?26:134)*sc,sy=b.top+98*sc;const deg=Math.atan2(tx-sx,ty-sy)*180/Math.PI;arm.style.setProperty('--ar',deg+'deg');arm.classList.add('pt');const dx=tx-(b.left+b.width/2),dy=ty-(b.top+b.height/2),d=Math.hypot(dx,dy)||1;svg.style.setProperty('--lx',(dx/d*7)+'px');svg.style.setProperty('--ly',(dy/d*7)+'px')}
+function aim(el){const L=$('#chArmL'),R=$('#chArmR');[L,R].forEach(a=>{a.style.setProperty('--ar','0deg');a.classList.remove('pt')});svg.style.setProperty('--lx','0px');svg.style.setProperty('--ly','0px');if(!el)return;const b=actor.getBoundingClientRect(),t=textRect(el),sc=b.width/160,tx=t.left+Math.min(t.width,200)/2,ty=t.top+t.height/2;const left=tx<b.left+b.width/2,arm=left?L:R,sx=b.left+(left?26:134)*sc,sy=b.top+98*sc;let deg=Math.atan2(tx-sx,ty-sy)*180/Math.PI;deg=left?Math.max(-150,Math.min(-25,deg)):Math.max(25,Math.min(150,deg));arm.style.setProperty('--ar',deg+'deg');arm.classList.add('pt');const dx=tx-(b.left+b.width/2),dy=ty-(b.top+b.height/2),d=Math.hypot(dx,dy)||1;svg.style.setProperty('--lx',(dx/d*7)+'px');svg.style.setProperty('--ly',(dy/d*7)+'px')}
 let _dockT=null;addEventListener('scroll',()=>{if(S.tour||liveOn||chat.classList.contains('show'))return;clearTimeout(_dockT);_dockT=setTimeout(()=>{const W=actor.offsetWidth,H=actor.offsetHeight;const dx=innerWidth-W-16,dy=innerHeight-H-16;if(Math.abs(S.pos.x-dx)>4||Math.abs(S.pos.y-dy)>4)place(dx,dy,350)},180)},{passive:true});
 addEventListener('resize',()=>{if(S.tour||liveOn)return;const W=actor.offsetWidth,H=actor.offsetHeight;place(Math.min(S.pos.x,innerWidth-W-8),Math.min(S.pos.y,innerHeight-H-8),200)},{passive:true});
 addEventListener('mousemove',e=>{if(S.tour)return;const b=actor.getBoundingClientRect(),dx=e.clientX-(b.left+b.width/2),dy=e.clientY-(b.top+b.height/2),d=Math.hypot(dx,dy)||1;svg.style.setProperty('--lx',(dx/d*4)+'px');svg.style.setProperty('--ly',(dy/d*4)+'px')},{passive:true});
