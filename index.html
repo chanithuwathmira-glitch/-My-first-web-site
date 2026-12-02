@@ -1781,7 +1781,8 @@ const KB=[
 {k:['gender','sex'],a:"Chanithu is male."},
 {k:['civic status','single','married','relationship'],a:"Chanithu is single."}
 ];
-function localAnswer(q){q=' '+q.toLowerCase()+' ';let best=null,sc=0;for(const e of KB){const s=e.k.filter(w=>q.includes(w)).length;if(s>sc){sc=s;best=e}}return best?best.a:"I only know what's on this portfolio, so I can't answer that one. Try asking about education, skills, leadership, projects or contact details."}
+function hit(q,w){w=w.trim().toLowerCase();if(!w)return false;const e=w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');return new RegExp('(^|[^a-z0-9])'+e+'([^a-z0-9]|$)').test(q)}      
+function localAnswer(q){q=' '+q.toLowerCase()+' ';let best=null,sc=0;for(const e of KB){const s=e.k.filter(w=>hit(q,w)).length;if(s>sc){sc=s;best=e}}return best?best.a:"I only know what's on this portfolio, so I can't answer that one. Try asking about education, skills, leadership, projects or contact details."}
 async function askLianaAI(q){return localAnswer(q)} window.__lianaKB=KB; window.askLianaAI=askLianaAI;
 const STEPS=[
 {sel:'#home h1',t:"Hi, I'm Liana! Welcome to the portfolio of Chanithu Liyanage, a Commerce graduate heading to the University of Ruhuna to study Management."},
@@ -1895,7 +1896,7 @@ const LIVE=[
 {id:'civic',dock:true,k:['civic status','single','married','relationship'],find:()=>document.querySelector('#about h2'),side:'right',text:KB[23].a}
 ];
 let liveRec=null, liveOn=false, liveBusy=false;
-function findLive(q){q=' '+q.toLowerCase().replace(/[^a-z ]/g,' ')+' '; if(/\b(hi|hey|hello|yoo|yo)\b/.test(q)) return LIVE[0];let best=null,sc=0;for(const e of LIVE){const s=e.k.filter(w=>q.includes(w)).length;if(s>sc){sc=s;best=e}}return sc>0?best:null}
+function findLive(q){q=' '+q.toLowerCase().replace(/[^a-z ]/g,' ')+' '; if(/\b(hi|hey|hello|yoo|yo)\b/.test(q)) return LIVE[0];let best=null,sc=0;for(const e of LIVE){const s=e.k.filter(w=>hit(q,w)).length;if(s>sc){sc=s;best=e}}return sc>0?best:null}
 function livePlace(el,side){const r=el.getBoundingClientRect(),W=actor.offsetWidth,H=actor.offsetHeight;let x,y;if(side==='left'){x=Math.max(8,r.left-W-10);y=Math.min(Math.max(r.top+r.height/2-H/2,70),innerHeight-H-8)}else if(side==='right'){x=Math.min(innerWidth-W-8,r.right+10);y=Math.min(Math.max(r.top+r.height/2-H/2,70),innerHeight-H-8)}else{x=Math.min(Math.max(r.left+r.width/2-W/2,8),innerWidth-W-8);y=Math.min(r.bottom+8,innerHeight-H-8)}place(x,y,1100)}
 async function liveBubble(text, link){
   try{clearInterval(S._liveIv)}catch(e){}
