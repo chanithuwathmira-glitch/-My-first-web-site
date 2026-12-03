@@ -1806,7 +1806,7 @@ let voice=null;function pickVoice(){if(!synth)return null;const vs=synth.getVoic
 if(synth){synth.onvoiceschanged=()=>voice=pickVoice();voice=pickVoice()}
 function speak(text){return new Promise(res=>{if(!S.voice||!synth)return res();try{synth.cancel();
   // Pronunciation fix: display stays "Chanithu Liyanage", but voice says it phonetically
-  let spoken=text.replace(/Liyanage/g,'liyana-gay').replace(/A\/L/g,'A level').replace(/O\/L/g,'O level').replace(/Wattala/g,'wath-tala');
+  let spoken = text.replace(/Liyanage/g,'liyana-gay').replace(/A\/L/g,'A level').replace(/O\/L/g,'O level').replace(/Wattala/g,'wath-tala').replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}]/gu,'').replace(/\s+/g,' ').trim();
   const u=new SpeechSynthesisUtterance(spoken);if(voice){u.voice=voice;u.lang=voice.lang}else u.lang='en-US';u.rate=0.95;u.pitch=1.1;const fin=()=>{clearTimeout(to);res()};const to=setTimeout(fin,spoken.length*130+6000);u.onend=u.onerror=fin;synth.speak(u)}catch(e){res()}})}
 function stopSpeech(){try{synth&&synth.cancel()}catch(e){}}
 function setVoice(on){S.voice=on;const l='Voice: '+(on?'on':'off');var vt=$('#chVoiceT');if(vt){vt.textContent=on?'🔊':'🔇';vt.title=l;vt.setAttribute('aria-label',l)}var vc=$('#chVoiceC');if(vc)vc.textContent=on?'🔊':'🔇';if(!on)stopSpeech()}
