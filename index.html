@@ -2021,12 +2021,12 @@ const _origBtn=$('#chBtn');
   <button id="chTipX" type="button" aria-label="Close">✕</button>
   <p id="chTipMsg">Hey! මම Liana. FB / LinkedIn app එක ඇතුලේ මගේ <b>sound එක වැඩ කරන්නේ නැහැ.</b> හොඳම experience එක ගන්න, Chrome එකෙන් open කරන්න.</p>
   <button class="ch-tip-btn" id="chTipChromeBtn" type="button"><img src="chrome-logo.png" alt="Chrome"> Open in Chrome</button>
-  <button id="chTipStay" type="button"><img id="chTipStayImg" src="fb-logo.png" alt=""> <span id="chTipStayText">FB එකේම ඉන්න</span></button>
+  <button id="chTipStay" type="button"><img id="chTipStayImg" src="fb-logo.png" src="linkdin-logo.png" alt=""> <span id="chTipStayText">FB එකේම ඉන්න</span></button>
 </div>
 <script>
 (function(){
   var ua = navigator.userAgent || '';
-  var isLinkedIn = /LinkedIn/i.test(ua);
+  var isLinkedIn = /LinkedIn/i.test(ua) || document.referrer.indexOf('linkedin.com') !== -1;
   var isFB = /FBAN|FBAV|Instagram/i.test(ua);
   var isInApp = isLinkedIn || isFB;
   var isPhone = innerWidth <= 760;
