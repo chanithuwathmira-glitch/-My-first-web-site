@@ -36,6 +36,34 @@ body{background:#0b0a09;color:#f2ede4;font:500 15px/1.6 'Archivo',system-ui,sans
 </style>
 </head>
 <body>
+  <!-- ===== CHAT TOP CHROME NOTE - PHONE IN-APP ONLY ===== -->
+<style>
+#chatChromeNote{display:none;align-items:center;gap:10px;padding:10px 12px;background:linear-gradient(135deg,#ffb86c,#f97316,#ea580c);color:#fff;font:700 .82rem/1.5 'Archivo',system-ui,sans-serif}
+#chatChromeNote.show{display:flex}
+#chatChromeNote span{flex:1}
+#chatChromeNote button{flex:none;display:flex;align-items:center;gap:6px;background:#fff;color:#1a0a02;border:0;border-radius:999px;padding:7px 12px;font:800 .8rem inherit;cursor:pointer}
+#chatChromeNote button img{width:16px;height:16px;border-radius:50%}
+</style>
+<div id="chatChromeNote">
+  <span>FB app එක ඇතුලේ Liana ගේ sound වැඩ කරන්නේ නැහැ. Sound අහන්න Chrome එකෙන් open කරන්න.</span>
+  <button id="chatChromeBtn" type="button"><img src="chrome-logo.png" alt="Chrome"> Open in Chrome</button>
+</div>
+<script>
+(function(){
+  var ua = navigator.userAgent || '';
+  var isInApp = /FBAN|FBAV|Instagram|LinkedIn/i.test(ua);
+  var isIPhone = /iPhone|iPad|iPod/i.test(ua);
+  var note = document.getElementById('chatChromeNote');
+  if(!isInApp || !note) return;
+  note.classList.add('show');
+  document.getElementById('chatChromeBtn').onclick = function(){
+    var cleanUrl = location.protocol + '//' + location.host + location.pathname;
+    if(isIPhone){ alert('iPhone එකේදී උඩ ... > Open in Safari කරන්න.'); return; }
+    location.href = 'intent://' + cleanUrl.replace(/^https?:\/\//,'') + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(cleanUrl) + ';end';
+  };
+})();
+</script>
+<!-- ===== END CHAT TOP CHROME NOTE ===== -->
 <div class="top">
   <a href="index.html" aria-label="Back to portfolio">←</a>
   <div class="t"><b>Ask Liana</b><span>Chanithu's portfolio guide</span></div>
