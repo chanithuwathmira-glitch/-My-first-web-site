@@ -2141,11 +2141,25 @@ const _origBtn=$('#chBtn');
 <script>
 (function(){
   var ua = navigator.userAgent || '';
-  var isFB = /FBAN|FBAV/i.test(ua) || document.referrer.indexOf('facebook.com') !== -1;
-  // FB නෙමෙයි නම්, කිසිම දෙයක් කරන්නේ නැහැ - Browser / Chrome එකේ එහෙමම තියෙනවා
+  var ref = document.referrer || '';
+  // FB එකේ හැම විදිහක්ම check කරනවා - FBAN, FBAV, FBIOS, FB_IAB
+  var isFB = /FBAN|FBAV|FBIOS|FB_IAB|Instagram/i.test(ua) || ref.indexOf('facebook.com') !== -1 || ref.indexOf('fb.com') !== -1;
   if(!isFB) return;
-  var btn = document.getElementById('soundBtn');
-  if(btn) btn.style.display = 'none';
+
+  // CSS එකෙන්ම !important දාලා හංගනවා, JS එකෙන් ආයේ පෙන්නන්න බැහැ
+  var st = document.createElement('style');
+  st.textContent = '#soundBtn{display:none !important;}';
+  document.head.appendChild(st);
+
+  function hide(){
+    var btn = document.getElementById('soundBtn');
+    if(btn) btn.style.display = 'none';
+  }
+  hide();
+  // Button එක පස්සේ හැදෙනවා නම්, ඒකත් අහු කරගන්න
+  document.addEventListener('DOMContentLoaded', hide);
+  setTimeout(hide, 500);
+  setTimeout(hide, 1500);
 })();
 </script>
 <!-- ===== END HIDE TAP TO ENABLE SOUND - FB ONLY ===== -->
