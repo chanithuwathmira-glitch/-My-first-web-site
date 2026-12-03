@@ -2003,7 +2003,59 @@ const _origBtn=$('#chBtn');
 })();
 </script>
 <!-- ================= END LIANA WIDGET ================= -->
-
+<!-- ===== LIANA CHROME TIP - PHONE IN-APP ONLY ===== -->
+<style>
+#chChromeTip{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:10003;display:none;width:min(340px,calc(100vw - 24px));background:#18100b;border:1px solid rgba(255,154,82,.6);border-radius:20px;padding:14px 16px;box-shadow:0 24px 60px -12px rgba(0,0,0,.85),0 0 32px rgba(255,106,31,.28);font:500 .9rem/1.6 'Archivo',system-ui,sans-serif;color:#f2ede4;text-align:center}
+#chChromeTip.show{display:block;animation:chPop .3s cubic-bezier(.22,1,.36,1)}
+#chChromeTip b{color:#ffb86c}
+#chChromeTip p{margin-bottom:10px}
+#chChromeTip .ch-tip-btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;background:linear-gradient(135deg,#ffb86c,#f97316,#ea580c);color:#fff;border:0;border-radius:999px;padding:11px 14px;font:800 .88rem 'Archivo',system-ui,sans-serif;cursor:pointer}
+#chChromeTip .ch-tip-btn img{width:20px;height:20px;border-radius:50%;background:#fff;padding:1px}
+#chChromeTip .ch-tip-close{margin-top:8px;background:none;border:0;color:#a59f94;font:700 .8rem inherit;cursor:pointer}
+@keyframes chPop{from{transform:translate(-50%,8px) scale(.94);opacity:0}to{transform:translate(-50%,0) scale(1);opacity:1}}
+</style>
+<div id="chChromeTip">
+  <p>Hey! මම Liana. FB / LinkedIn app එක ඇතුලේ මගේ <b>sound එක වැඩ කරන්නේ නැහැ.</b> හොඳම experience එක ගන්න, Chrome එකෙන් open කරන්න.</p>
+  <button class="ch-tip-btn" id="chTipChromeBtn"><img src="chrome-logo.png" alt="Chrome"> Open in Chrome</button>
+  <button class="ch-tip-close" id="chTipClose">FB එකේම ඉන්න, sound නැතුව බලන්න</button>
+</div>
+<script>
+(function(){
+  var ua = navigator.userAgent || '';
+  var isInApp = /FBAN|FBAV|Instagram|LinkedIn/i.test(ua);
+  var isPhone = innerWidth <= 760;
+  var isIPhone = /iPhone|iPad|iPod/i.test(ua);
+  var tip = document.getElementById('chChromeTip');
+  if(!isInApp || !isPhone || !tip) return;
+  var shown = false;
+  function showTip(){
+    if(shown) return;
+    shown = true;
+    tip.classList.add('show');
+    // Liana කටින් කියනවා වගේ bubble එකෙත් පෙන්නනවා
+    try{
+      var txt = document.getElementById('chTxt');
+      if(txt) txt.textContent = "Hey! FB app එක ඇතුලේ මගේ sound වැඩ කරන්නේ නැහැ. හොඳම experience එක ගන්න, පහල Chrome button එක touch කරන්න.";
+      var bub = document.getElementById('chBub');
+      if(bub) bub.classList.add('show');
+    }catch(e){}
+  }
+  // Liana ව click කරාම, Tour / Live click කරාම මේක එනවා
+  var btn = document.getElementById('chBtn');
+  if(btn) btn.addEventListener('click', showTip);
+  var tourBtn = document.getElementById('chOptTour');
+  if(tourBtn) tourBtn.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); showTip(); });
+  var liveBtn = document.getElementById('chOptLive');
+  if(liveBtn) liveBtn.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); showTip(); });
+  document.getElementById('chTipClose').onclick = function(){ tip.classList.remove('show'); };
+  document.getElementById('chTipChromeBtn').onclick = function(){
+    var cleanUrl = location.protocol + '//' + location.host + location.pathname;
+    if(isIPhone){ alert('iPhone එකේදී උඩ ... > Open in Safari කරන්න. එතකොට මගේ sound ඇහෙයි.'); return; }
+    location.href = 'intent://' + cleanUrl.replace(/^https?:\/\//,'') + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(cleanUrl) + ';end';
+  };
+})();
+</script>
+<!-- ===== END LIANA CHROME TIP ===== -->
 <!-- ===== BACK-TO-TOP CENTER PATCH - PASTE BEFORE </body> ===== -->
 <style>
 /* Back-to-Top: centered on phone EXACTLY like desktop */
