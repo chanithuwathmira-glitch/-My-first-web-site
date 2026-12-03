@@ -2136,5 +2136,18 @@ const _origBtn=$('#chBtn');
 })();
 </script>
 <!-- ===== END FB ONLY NAV CHROME BTN ===== -->
+
+  <!-- ===== HIDE TAP TO ENABLE SOUND - FB ONLY ===== -->
+<script>
+(function(){
+  var ua = navigator.userAgent || '';
+  var isFB = /FBAN|FBAV/i.test(ua) || document.referrer.indexOf('facebook.com') !== -1;
+  // FB නෙමෙයි නම්, කිසිම දෙයක් කරන්නේ නැහැ - Browser / Chrome එකේ එහෙමම තියෙනවා
+  if(!isFB) return;
+  var btn = document.getElementById('soundBtn');
+  if(btn) btn.style.display = 'none';
+})();
+</script>
+<!-- ===== END HIDE TAP TO ENABLE SOUND - FB ONLY ===== -->
 </body>
 </html>
