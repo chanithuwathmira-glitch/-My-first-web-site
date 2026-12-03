@@ -82,16 +82,49 @@ const KB=[
 function localAnswer(q){q=' '+q.toLowerCase()+' ';let best=null,sc=0;for(const e of KB){const s=e.k.filter(w=>hit(q,w)).length;if(s>sc){sc=s;best=e}}return best?best.a:"I only know what's on this portfolio, so I can't answer that one. Try asking about education, skills, leadership, projects or contact details."}
 function pickVoice(){if(!synth)return null;const vs=synth.getVoices();if(!vs.length)return null;return vs.find(v=>v.name==='Google US English')||vs.find(v=>/zira/i.test(v.name))||vs.find(v=>/en-US/i.test(v.lang)&&/female|zira|aria|jenny|samantha|sonia|libby/i.test(v.name))||vs.find(v=>/^en-US/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||vs[0]}
 if(synth){synth.onvoiceschanged=()=>voice=pickVoice();voice=pickVoice()}
-function speak(text){return new Promise(res=>{if(!voiceOn||!synth)return res();try{synth.cancel();let spoken=text.replace(/Liyanage/g,'liyana-gay').replace(/A\/L/g,'A level').replace(/O\/L/g,'O level').replace(/Wattala/g,'wath-tala');const u=new SpeechSynthesisUtterance(spoken);if(voice){u.voice=voice;u.lang=voice.lang}else u.lang='en-US';u.rate=0.95;u.pitch=1.1;const fin=()=>{clearTimeout(to);res()};const to=setTimeout(fin,spoken.length*130+6000);u.onend=u.onerror=fin;synth.speak(u)}catch(e){res()}})}
+var sharedChatCtx = null;
+function unlockChatAudio(){
+  try{
+    if(synth){
+  synth.resume();
+  synth.getVoices();
+  var u = new SpeechSynthesisUtterance(' ');
+  u.volume = 0;
+  synth.speak(u);
+}
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if(AC){
+      if(!sharedChatCtx) sharedChatCtx = new AC();
+      if(sharedChatCtx.state === 'suspended') sharedChatCtx.resume();
+    }
+  }catch(err){}
+}
+
+function speak(text){
+    return new Promise(res=>{
+    if(!voiceOn||!synth) return res();
+    try{
+      synth.cancel();
+      let spoken = text.replace(/Liyanage/g,'liyana-gay').replace(/A\/L/g,'A level').replace(/O\/L/g,'O level').replace(/Wattala/g,'wath-tala');
+      const u = new SpeechSynthesisUtterance(spoken);
+      if(voice){ u.voice = voice; u.lang = voice.lang; } else u.lang = 'en-US';
+      u.rate = 0.95; u.pitch = 1.1;
+      const fin = ()=>{ clearTimeout(to); res() };
+      const to = setTimeout(fin, spoken.length * 130 + 6000);
+      u.onend = u.onerror = fin;
+      synth.speak(u);
+    }catch(e){ res() }
+  });
+}
 function add(c,t){const d=document.createElement('div');d.className='m '+c;d.textContent=t;if(/linkedin|github/i.test(t)){const l=document.createElement('div');l.className='links';l.innerHTML='<a href="https://www.linkedin.com/in/chanithu-liyanage/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/chanithuwathmira-glitch/" target="_blank" rel="noopener">GitHub ↗</a>';d.appendChild(l);}msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
-async function send(){const q=inp.value.trim();if(!q)return;inp.value='';add('u',q);const w=add('b','');w.innerHTML='<span class="typing"><i></i><i></i><i></i></span>';let a;try{a=localAnswer(q)}catch(e){a="Sorry, I couldn't answer that right now. Please try again."}await sleep(1200);w.textContent=a;msgs.scrollTop=msgs.scrollHeight;
+async function send(){unlockChatAudio();const q=inp.value.trim();if(!q)return;inp.value='';add('u',q);const w=add('b','');w.innerHTML='<span class="typing"><i></i><i></i><i></i></span>';let a;try{a=localAnswer(q)}catch(e){a="Sorry, I couldn't answer that right now. Please try again."}await sleep(1200);w.textContent=a;msgs.scrollTop=msgs.scrollHeight;
   const _multi=KB.filter(e=>e.k.some(w2=>hit(' '+q.toLowerCase()+' ',w2))).filter(e=>e.a!==a);
   if(/\band\b|,/.test(q)&&_multi.length){for(const _e of _multi.slice(0,2)){await sleep(800);const w2=add('b','');w2.innerHTML='<span class="typing"><i></i><i></i><i></i></span>';await sleep(1000);w2.textContent=_e.a;msgs.scrollTop=msgs.scrollHeight;await speak(_e.a);}}if(/University of Ruhuna — celebrated/i.test(a)){const l=document.createElement('div');l.className='links';l.innerHTML='<a href="https://www.ruh.ac.lk/" target="_blank" rel="noopener">Visit University of Ruhuna ↗</a>';w.appendChild(l);}if(/chanithuwathmira@gmail.com/i.test(a)){const l=document.createElement('div');l.className='links';l.innerHTML='<a href="mailto:chanithuwathmira@gmail.com">Email Chanithu ↗</a>';w.appendChild(l);}if(/linkedin|github/i.test(a)){const l=document.createElement('div');l.className='links';l.innerHTML='<a href="https://www.linkedin.com/in/chanithu-liyanage/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/chanithuwathmira-glitch/" target="_blank" rel="noopener">GitHub ↗</a>';w.appendChild(l);}msgs.scrollTop=msgs.scrollHeight;await speak(a)}
-sendBtn.onclick=send;sendBtn.addEventListener('touchstart',function(e){e.preventDefault();send()},{passive:false});
+sendBtn.onclick=send;
 inp.onkeydown=e=>{if(e.key==='Enter')send()};
 voiceBtn.onclick=()=>{voiceOn=!voiceOn;voiceBtn.textContent='Voice: '+(voiceOn?'on':'off');if(!voiceOn&&synth)synth.cancel()};
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,listening=false;
-mic.onclick=()=>{if(!SR)return add('n','Voice input is not supported in this browser (try Chrome). Please type instead.');if(listening){rec.stop();return}try{rec=new SR();rec.lang='en-US';rec.interimResults=true;rec.onstart=()=>{listening=true;mic.classList.add('on')};rec.onresult=e=>{inp.value=[...e.results].map(r=>r[0].transcript).join('');if(e.results[e.results.length-1].isFinal)send()};rec.onerror=e=>add('n','Voice input failed. Please type instead.');rec.onend=()=>{listening=false;mic.classList.remove('on')};rec.start()}catch(e){add('n','Could not start the microphone. Please type instead.')}};
+mic.onclick=()=>{unlockChatAudio();if(!SR)return add('n','Voice input is not supported in this browser (try Chrome). Please type instead.');if(listening){rec.stop();return}try{rec=new SR();rec.lang='en-US';rec.interimResults=true;rec.onstart=()=>{listening=true;mic.classList.add('on')};rec.onresult=e=>{inp.value=[...e.results].map(r=>r[0].transcript).join('');if(e.results[e.results.length-1].isFinal)send()};rec.onerror=e=>add('n','Voice input failed. Please type instead.');rec.onend=()=>{listening=false;mic.classList.remove('on')};rec.start()}catch(e){add('n','Could not start the microphone. Please type instead.')}};
 add('b',"Hi, I'm Liana! Ask me about Chanithu's education, skills, leadership or projects. Type below or tap the mic.");
 inp.focus();
 </script>
