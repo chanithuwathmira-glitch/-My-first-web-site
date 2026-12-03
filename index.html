@@ -2015,26 +2015,28 @@ const _origBtn=$('#chBtn');
 <!-- ===== END BACK-TO-TOP CENTER PATCH ===== -->
 <!-- ===== OPEN IN CHROME - FB/LINKEDIN FIX ===== -->
 <style>
-#openChrome{position:fixed;top:10px;right:10px;z-index:10002;display:none;background:#111;color:#fff;border:1px solid #ff9a52;border-radius:999px;padding:9px 14px;font:800 .82rem 'Archivo',system-ui,sans-serif;cursor:pointer}
+#openChrome{position:fixed;top:10px;right:10px;z-index:10002;display:none;align-items:center;gap:7px;background:linear-gradient(135deg,#ffb86c,#f97316,#ea580c);color:#fff;border:0;border-radius:999px;padding:9px 14px 9px 10px;font:800 .82rem 'Archivo',system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 24px -8px rgba(249,115,22,.8)}
+#openChrome svg{width:18px;height:18px;flex:none;background:#fff;border-radius:50%;padding:1px}
 </style>
-<button id="openChrome" type="button">Open in Chrome ↗</button>
+<button id="openChrome" type="button">
+  <!-- Chrome Logo -->
+  <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#fff"/><circle cx="24" cy="24" r="20" fill="#fff"/><path fill="#EA4335" d="M24 10a14 14 0 0 1 12.1 7L24 24l-9.5-6.5A14 14 0 0 1 24 10z"/><path fill="#FBBC05" d="M35.5 18.5A14 14 0 0 1 30 37.5L24 24l11.5-5.5z"/><path fill="#34A853" d="M18 37.5A14 14 0 0 1 12 18.5L24 24l-6 13.5z"/><circle cx="24" cy="24" r="6.5" fill="#4285F4"/><circle cx="24" cy="24" r="6.5" fill="none" stroke="#fff" stroke-width="2.5"/></svg>
+  Open in Chrome
+</button>
 <script>
 (function(){
   var isFB = /FBAN|FBAV|Instagram|LinkedIn/i.test(navigator.userAgent);
   var btn = document.getElementById('openChrome');
   if(isFB && btn){
-    btn.style.display = 'block';
+    btn.style.display = 'flex';
     btn.onclick = function(){
       var url = location.href;
-      // Android: Chrome එකෙන් කෙලින්ම open වෙනවා
       location.href = 'intent://' + url.replace(/^https?:\/\//,'') + '#Intent;scheme=https;package=com.android.chrome;end';
-      // iPhone නම්, මේකෙන් Safari එකට යන්න කියලා පෙන්නනවා
       setTimeout(function(){ alert('Please tap ... > Open in Browser to hear Liana voice'); }, 800);
     };
   }
 })();
 </script>
 <!-- ===== END OPEN IN CHROME ===== -->
-
 </body>
 </html>
