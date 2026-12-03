@@ -1513,8 +1513,7 @@ img,svg,video,canvas{max-width:100%}
 <!-- ===== SOUND UNLOCK PATCH - PASTE BEFORE </body> (after Liana widget) ===== -->
 <style>
 #soundUnlock{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:10001;display:none;align-items:center;gap:8px;background:linear-gradient(135deg,#ffb86c,#f97316,#ea580c);color:#fff;font:800 .9rem 'Archivo',system-ui,sans-serif;border:0;border-radius:999px;padding:12px 20px;cursor:pointer;box-shadow:0 16px 40px -10px rgba(249,115,22,.7);white-space:nowrap}
-#soundUnlock.show{display:flex;animation:suPop .3s ease}
-@keyframes suPop{from{transform:translateX(-50%) translateY(10px) scale(.94);opacity:0}to{transform:translateX(-50%);opacity:1}}
+#soundUnlock.show{display:flex}
 @media(max-width:760px){#soundUnlock{bottom:88px;font-size:.85rem;padding:11px 16px}}
 </style>
 <button id="soundUnlock" type="button">🔊 Tap to enable sound</button>
@@ -1523,27 +1522,29 @@ img,svg,video,canvas{max-width:100%}
   var btn = document.getElementById('soundUnlock');
   var unlocked = false;
   function unlock(){
-    if(unlocked) return; unlocked = true;
+    if(unlocked) return;
+    unlocked = true;
     try{
-      // 1) Unlock Web Audio (Chrome / Safari need a user gesture)
       var AC = window.AudioContext || window.webkitAudioContext;
-      if(AC){ var ctx = new AC(); if(ctx.state === 'suspended') ctx.resume(); }
-      // 2) Prime speechSynthesis - this is what Liana uses
+      if(AC){
+        var ctx = new AC();
+        if(ctx.state === 'suspended') ctx.resume();
+      }
       if('speechSynthesis' in window){
         window.speechSynthesis.cancel();
+        window.speechSynthesis.resume();
         window.speechSynthesis.getVoices();
+        // FB WebView එකට ඇත්තටම කතා කරවන්න ඕනේ මේක
         var u = new SpeechSynthesisUtterance(' ');
-        u.volume = 0; u.rate = 1;
+        u.volume = 0;
         window.speechSynthesis.speak(u);
       }
     }catch(e){}
     btn.classList.remove('show');
   }
-  // Show the button until the user taps ANYWHERE (first gesture unlocks sound)
   btn.classList.add('show');
   btn.addEventListener('click', unlock);
-  document.addEventListener('pointerdown', unlock, {once:true, passive:true});
-  document.addEventListener('keydown', unlock, {once:true});
+  btn.addEventListener('touchstart', unlock, {passive:true});
 })();
 </script>
 <!-- ===== END SOUND UNLOCK PATCH ===== -->
@@ -1827,7 +1828,22 @@ function stopAll(){if(S.tour)exitTour();S.token++;stopSpeech();talk(false)}
 const openMenu=()=>{bub.classList.remove('show');menu.classList.add('show')};
 function closeMenu(){menu.classList.remove('show');if(S.tour)bub.classList.add('show')}
 let chClickTimer=null;
-$('#chBtn').onclick=e=>{e.stopPropagation();
+var sharedAudioCtx = null;
+$('#chBtn').onclick=e=>{e.stopPropagation();try{
+  if('speechSynthesis' in window){
+    speechSynthesis.cancel();
+    speechSynthesis.resume();
+    speechSynthesis.getVoices();
+    var u = new SpeechSynthesisUtterance(' ');
+    u.volume = 0;
+    speechSynthesis.speak(u);
+  }
+  var AC = window.AudioContext || window.webkitAudioContext;
+  if(AC){
+    if(!sharedAudioCtx) sharedAudioCtx = new AC();
+    if(sharedAudioCtx.state === 'suspended') sharedAudioCtx.resume();
+  }
+}catch(err){}
  if(liveOn){stopLive();return} if(chClickTimer){clearTimeout(chClickTimer);chClickTimer=null;return} // second click = dblclick handler will run
  chClickTimer=setTimeout(()=>{chClickTimer=null;
   if(S.tour){ if(S.paused) resumeTour(); else pauseTour(); return; }
@@ -1942,6 +1958,7 @@ async function handleLive(q){
 }
 function startLive(){
   try{ if('AudioContext' in window){ const _ac=new (window.AudioContext||window.webkitAudioContext)(); _ac.resume(); } if(synth){ synth.cancel(); synth.resume(); } }catch(e){}
+  try{ if(synth){ synth.cancel(); synth.resume(); } }catch(e){}
   S.micMuted=false; const _mt=$('#chMicT'); if(_mt){_mt.textContent='🎤';_mt.title='Mic: on'}
   stopAll();closeChat();menu.classList.remove('show');liveOn=true;actor.classList.add('ch-live');
   bub.classList.add('show');txt.textContent="Live Mode on — I'm listening! Say education, skills, projects, leadership or contact. Tap me again to stop.";
