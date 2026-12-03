@@ -134,7 +134,7 @@ function speak(text){
     if(!voiceOn||!synth) return res();
     try{
       synth.cancel();
-      let spoken = text.replace(/Liyanage/g,'liyana-gay').replace(/A\/L/g,'A level').replace(/O\/L/g,'O level').replace(/Wattala/g,'wath-tala');
+      let spoken=text.replace(/Liyanage/g,'liyana-gay').replace(/A\/L/g,'A level').replace(/O\/L/g,'O level').replace(/Wattala/g,'wath-tala').replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}]/gu,'').replace(/\s+/g,' ').trim();
       const u = new SpeechSynthesisUtterance(spoken);
       if(voice){ u.voice = voice; u.lang = voice.lang; } else u.lang = 'en-US';
       u.rate = 0.95; u.pitch = 1.1;
