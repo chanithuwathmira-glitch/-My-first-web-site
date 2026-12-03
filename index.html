@@ -2004,7 +2004,7 @@ const _origBtn=$('#chBtn');
 </script>
 <!-- ================= END LIANA WIDGET ================= -->
   
-<!-- ===== LIANA CHROME TIP - PHONE IN-APP ONLY ===== -->
+<!-- ===== LIANA CHROME TIP - FB + LINKEDIN AUTO ===== -->
 <style>
 #chChromeTip{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:10003;display:none;width:min(340px,calc(100vw - 24px));background:#18100b;border:1px solid rgba(255,154,82,.6);border-radius:20px;padding:18px 16px 14px;box-shadow:0 24px 60px -12px rgba(0,0,0,.85),0 0 32px rgba(255,106,31,.28);font:500 .9rem/1.6 'Archivo',system-ui,sans-serif;color:#f2ede4;text-align:center}
 #chChromeTip.show{display:block;animation:chPop .3s cubic-bezier(.22,1,.36,1)}
@@ -2019,18 +2019,30 @@ const _origBtn=$('#chBtn');
 </style>
 <div id="chChromeTip">
   <button id="chTipX" type="button" aria-label="Close">✕</button>
-  <p>Hey! මම Liana. FB / LinkedIn app එක ඇතුලේ මගේ <b>sound එක වැඩ කරන්නේ නැහැ.</b> හොඳම experience එක ගන්න, Chrome එකෙන් open කරන්න.</p>
+  <p id="chTipMsg">Hey! මම Liana. FB / LinkedIn app එක ඇතුලේ මගේ <b>sound එක වැඩ කරන්නේ නැහැ.</b> හොඳම experience එක ගන්න, Chrome එකෙන් open කරන්න.</p>
   <button class="ch-tip-btn" id="chTipChromeBtn" type="button"><img src="chrome-logo.png" alt="Chrome"> Open in Chrome</button>
-  <button id="chTipStay" type="button"><img src="fb-logo.png" alt="Facebook"> FB එකේම ඉන්න</button>
+  <button id="chTipStay" type="button"><img id="chTipStayImg" src="fb-logo.png" alt=""> <span id="chTipStayText">FB එකේම ඉන්න</span></button>
 </div>
 <script>
 (function(){
   var ua = navigator.userAgent || '';
-  var isInApp = /FBAN|FBAV|Instagram|LinkedIn/i.test(ua);
+  var isLinkedIn = /LinkedIn/i.test(ua);
+  var isFB = /FBAN|FBAV|Instagram/i.test(ua);
+  var isInApp = isLinkedIn || isFB;
   var isPhone = innerWidth <= 760;
   var isIPhone = /iPhone|iPad|iPod/i.test(ua);
   var tip = document.getElementById('chChromeTip');
   if(!isInApp || !isPhone || !tip) return;
+
+  // FB ද LinkedIn ද කියලා බලලා, message එකයි logo එකයි button එකයි මාරු කරනවා
+  var appName = isLinkedIn ? 'LinkedIn' : 'FB';
+  var msg = document.getElementById('chTipMsg');
+  if(msg) msg.innerHTML = 'Hey! මම Liana. ' + appName + ' app එක ඇතුලේ මගේ <b>sound එක වැඩ කරන්නේ නැහැ.</b> හොඳම experience එක ගන්න, Chrome එකෙන් open කරන්න.';
+  var stayImg = document.getElementById('chTipStayImg');
+  if(stayImg) stayImg.src = isLinkedIn ? 'linkedin-logo.png' : 'fb-logo.png';
+  var stayText = document.getElementById('chTipStayText');
+  if(stayText) stayText.textContent = appName + ' එකේම ඉන්න';
+
   var shown = false;
   function showTip(){
     if(shown) return;
@@ -2038,7 +2050,7 @@ const _origBtn=$('#chBtn');
     tip.classList.add('show');
     try{
       var txt = document.getElementById('chTxt');
-      if(txt) txt.textContent = "Hey! FB app එක ඇතුලේ මගේ sound වැඩ කරන්නේ නැහැ. හොඳම experience එක ගන්න, පහල Chrome button එක touch කරන්න.";
+      if(txt) txt.textContent = "Hey! " + appName + " app එක ඇතුලේ මගේ sound වැඩ කරන්නේ නැහැ. හොඳම experience එක ගන්න, පහල Chrome button එක touch කරන්න.";
       var bub = document.getElementById('chBub');
       if(bub) bub.classList.add('show');
     }catch(e){}
@@ -2049,9 +2061,7 @@ const _origBtn=$('#chBtn');
   if(tourBtn) tourBtn.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); showTip(); });
   var liveBtn = document.getElementById('chOptLive');
   if(liveBtn) liveBtn.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); showTip(); });
-  // උඩ කතිරය - message එක වහනවා
   document.getElementById('chTipX').onclick = function(){ tip.classList.remove('show'); };
-  // FB button එක - පාට නැති button එක, FB එකේම ඉන්නවා
   document.getElementById('chTipStay').onclick = function(){ tip.classList.remove('show'); };
   document.getElementById('chTipChromeBtn').onclick = function(){
     var cleanUrl = location.protocol + '//' + location.host + location.pathname;
