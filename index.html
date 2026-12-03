@@ -2013,35 +2013,41 @@ const _origBtn=$('#chBtn');
 #chTipX{position:absolute;top:6px;right:8px;width:28px;height:28px;border:0;background:rgba(255,255,255,.08);color:#fff;border-radius:50%;font-size:.85rem;cursor:pointer}
 #chChromeTip .ch-tip-btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;background:linear-gradient(135deg,#ffb86c,#f97316,#ea580c);color:#fff;border:0;border-radius:999px;padding:11px 14px;font:800 .88rem 'Archivo',system-ui,sans-serif;cursor:pointer;margin-bottom:8px}
 #chChromeTip .ch-tip-btn img{width:20px;height:20px;border-radius:50%;background:#fff;padding:1px}
-#chTipStay{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;background:transparent;color:#f2ede4;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:11px 14px;font:800 .88rem 'Archivo',system-ui,sans-serif;cursor:pointer}
-#chTipStay img{width:20px;height:20px;border-radius:50%;background:#fff;padding:1px}
+.ch-tip-stay{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;background:transparent;color:#f2ede4;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:11px 14px;font:800 .88rem 'Archivo',system-ui,sans-serif;cursor:pointer}
+.ch-tip-stay img{width:20px;height:20px;border-radius:50%;background:#fff;padding:1px}
 @keyframes chPop{from{transform:translate(-50%,8px) scale(.94);opacity:0}to{transform:translate(-50%,0) scale(1);opacity:1}}
 </style>
 <div id="chChromeTip">
   <button id="chTipX" type="button" aria-label="Close">✕</button>
   <p id="chTipMsg">Hey! මම Liana. FB / LinkedIn app එක ඇතුලේ මගේ <b>sound එක වැඩ කරන්නේ නැහැ.</b> හොඳම experience එක ගන්න, Chrome එකෙන් open කරන්න.</p>
   <button class="ch-tip-btn" id="chTipChromeBtn" type="button"><img src="chrome-logo.png" alt="Chrome"> Open in Chrome</button>
-  <button id="chTipStay" type="button"><img id="chTipStayImg" src="fb-logo.png" src="linkdin-logo.png" alt=""> <span id="chTipStayText">FB එකේම ඉන්න</span></button>
+
+  <!-- FB button - මුල ඉඳන්ම FB logo එක -->
+  <button id="chTipStayFB" class="ch-tip-stay" type="button"><img src="fb-logo.png" alt="Facebook"> FB එකේම ඉන්න</button>
+  <!-- LinkedIn button - මුල ඉඳන්ම LinkedIn logo එක, නම වැරදුණොත් අනිත් නම try කරනවා -->
+  <button id="chTipStayLI" class="ch-tip-stay" type="button" style="display:none"><img src="linkedin-logo.png" onerror="this.onerror=null; this.src='linkdin-logo.png';" alt="LinkedIn"> LinkedIn එකේම ඉන්න</button>
 </div>
 <script>
 (function(){
   var ua = navigator.userAgent || '';
+  // LinkedIn එකෙන් ආවද කියලා 3 විදිහකින් බලනවා - UA එකෙන්, referrer එකෙන්
   var isLinkedIn = /LinkedIn/i.test(ua) || document.referrer.indexOf('linkedin.com') !== -1;
-  var isFB = /FBAN|FBAV|Instagram/i.test(ua);
+  var isFB = /FBAN|FBAV|Instagram/i.test(ua) || document.referrer.indexOf('facebook.com') !== -1;
   var isInApp = isLinkedIn || isFB;
   var isPhone = innerWidth <= 760;
   var isIPhone = /iPhone|iPad|iPod/i.test(ua);
   var tip = document.getElementById('chChromeTip');
   if(!isInApp || !isPhone || !tip) return;
 
-  // FB ද LinkedIn ද කියලා බලලා, message එකයි logo එකයි button එකයි මාරු කරනවා
   var appName = isLinkedIn ? 'LinkedIn' : 'FB';
   var msg = document.getElementById('chTipMsg');
   if(msg) msg.innerHTML = 'Hey! මම Liana. ' + appName + ' app එක ඇතුලේ මගේ <b>sound එක වැඩ කරන්නේ නැහැ.</b> හොඳම experience එක ගන්න, Chrome එකෙන් open කරන්න.';
-  var stayImg = document.getElementById('chTipStayImg');
-  if(stayImg) stayImg.src = isLinkedIn ? 'linkedin-logo.png' : 'fb-logo.png';
-  var stayText = document.getElementById('chTipStayText');
-  if(stayText) stayText.textContent = appName + ' එකේම ඉන්න';
+
+  // මෙන්න මරු වැඩේ - src මාරු කරන්නේ නැහැ, button එකම මාරු කරනවා
+  var fbBtn = document.getElementById('chTipStayFB');
+  var liBtn = document.getElementById('chTipStayLI');
+  if(isLinkedIn){ if(fbBtn) fbBtn.style.display='none'; if(liBtn) liBtn.style.display='flex'; }
+  else { if(fbBtn) fbBtn.style.display='flex'; if(liBtn) liBtn.style.display='none'; }
 
   var shown = false;
   function showTip(){
@@ -2062,7 +2068,8 @@ const _origBtn=$('#chBtn');
   var liveBtn = document.getElementById('chOptLive');
   if(liveBtn) liveBtn.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); showTip(); });
   document.getElementById('chTipX').onclick = function(){ tip.classList.remove('show'); };
-  document.getElementById('chTipStay').onclick = function(){ tip.classList.remove('show'); };
+  if(fbBtn) fbBtn.onclick = function(){ tip.classList.remove('show'); };
+  if(liBtn) liBtn.onclick = function(){ tip.classList.remove('show'); };
   document.getElementById('chTipChromeBtn').onclick = function(){
     var cleanUrl = location.protocol + '//' + location.host + location.pathname;
     if(isIPhone){ alert('iPhone එකේදී උඩ ... > Open in Safari කරන්න. එතකොට මගේ sound ඇහෙයි.'); return; }
