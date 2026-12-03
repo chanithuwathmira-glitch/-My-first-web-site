@@ -1783,7 +1783,8 @@ const KB=[
 {k:['location','live','where'],a:"Chanithu is based in Wattala, Sri Lanka.",l:{label:'Open Map ↗',href:'https://maps.app.goo.gl/79HRvDjJ84wCLzN19'}},
 {k:['age','old'],a:"Chanithu is 20 years old."},
 {k:['gender','sex'],a:"Chanithu is male."},
-{k:['civic status','single','married','relationship'],a:"Chanithu is single."}
+{k:['civic status','single','married','relationship'],a:"Chanithu is single."},
+{k:['thank','thanks','thank you','ok','okay','hm','hmm','mm','nice','bye','see you','take care','god bless'],a:"Thank you so much for asking about Chanithu's portfolio! It was lovely chatting with you. If you ever want to know more about him, I'm always right here. Have a wonderful day! ✨"}
 ];
 function hit(q,w){w=w.trim().toLowerCase();if(!w)return false;const e=w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');return new RegExp('(^|[^a-z0-9])'+e+'([^a-z0-9]|$)').test(q)}      
 function localAnswer(q){q=' '+q.toLowerCase()+' ';let best=null,sc=0;for(const e of KB){const s=e.k.filter(w=>hit(q,w)).length;if(s>sc){sc=s;best=e}}return best?best.a:"I only know what's on this portfolio, so I can't answer that one. Try asking about education, skills, leadership, projects or contact details."}
@@ -1921,7 +1922,8 @@ const LIVE=[
 {id:'location',dock:true,k:['location','live','where'],find:()=>document.querySelector('#contact h2'),side:'right',text:KB[20].a,link:KB[20].l},
 {id:'age',dock:true,k:['age','old'],find:()=>document.querySelector('#about h2'),side:'right',text:KB[21].a},
 {id:'gender',dock:true,k:['gender','sex'],find:()=>document.querySelector('#about h2'),side:'right',text:KB[22].a},
-{id:'civic',dock:true,k:['civic status','single','married','relationship'],find:()=>document.querySelector('#about h2'),side:'right',text:KB[23].a}
+{id:'civic',dock:true,k:['civic status','single','married','relationship'],find:()=>document.querySelector('#about h2'),side:'right',text:KB[23].a},
+{id:'thanks',dock:true,k:['thank','thanks','thank you','bye','see you','take care','god bless','ok','okay'],find:()=>document.querySelector('#about h2'),side:'right',text:KB[24].a}
 ];
 let liveRec=null, liveOn=false, liveBusy=false;
 function findLive(q){q=' '+q.toLowerCase().replace(/[^a-z ]/g,' ')+' '; if(/\b(hi|hey|hello|yoo|yo)\b/.test(q)) return LIVE[0];let best=null,sc=0;for(const e of LIVE){const s=e.k.filter(w=>hit(q,w)).length;if(s>sc){sc=s;best=e}}return sc>0?best:null}
