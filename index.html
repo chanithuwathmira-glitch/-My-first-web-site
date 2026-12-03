@@ -2070,11 +2070,26 @@ const _origBtn=$('#chBtn');
   document.getElementById('chTipX').onclick = function(){ tip.classList.remove('show'); };
   if(fbBtn) fbBtn.onclick = function(){ tip.classList.remove('show'); };
   if(liBtn) liBtn.onclick = function(){ tip.classList.remove('show'); };
-  document.getElementById('chTipChromeBtn').onclick = function(){
-    var cleanUrl = location.protocol + '//' + location.host + location.pathname;
-    if(isIPhone){ alert('iPhone එකේදී උඩ ... > Open in Safari කරන්න. එතකොට මගේ sound ඇහෙයි.'); return; }
-    location.href = 'intent://' + cleanUrl.replace(/^https?:\/\//,'') + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(cleanUrl) + ';end';
-  };
+ document.getElementById('chTipChromeBtn').onclick = function(){
+  var cleanUrl = location.protocol + '//' + location.host + location.pathname;
+  if(isIPhone){ alert('iPhone එකේදී උඩ ... > Open in Safari කරන්න. එතකොට මගේ sound ඇහෙයි.'); return; }
+
+  // LinkedIn එකේ intent:// වැඩ කරන්නේ නැහැ, ඒ නිසා සාමාන්‍ය link එකකින් open කරනවා
+  if(isLinkedIn){
+    var a = document.createElement('a');
+    a.href = cleanUrl;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){ alert('Open with කියලා ආවොත් Chrome තෝරන්න. එතකොට මගේ sound ඇහෙයි.'); }, 500);
+    return;
+  }
+
+  // FB එකේ නම් පරණ intent එකම වැඩ කරනවා
+  location.href = 'intent://' + cleanUrl.replace(/^https?:\/\//,'') + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(cleanUrl) + ';end';
+};
 })();
 </script>
 <!-- ===== END LIANA CHROME TIP ===== -->
